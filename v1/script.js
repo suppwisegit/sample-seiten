@@ -51,6 +51,46 @@
     revealEls.forEach(function (el) { observer.observe(el); });
   }
 
+  // Aufklapper: auf Desktop geöffnet zeigen (Summary ist dort per CSS ausgeblendet)
+  var wideMq = window.matchMedia("(min-width: 761px)");
+  function syncDetails() {
+    if (wideMq.matches) {
+      document.querySelectorAll("details.mobile-details").forEach(function (d) { d.open = true; });
+    }
+  }
+  syncDetails();
+  if (wideMq.addEventListener) wideMq.addEventListener("change", syncDetails);
+
+  // Karusselle: auf Mobil per Tastatur erreichbar machen
+  var mobileMq = window.matchMedia("(max-width: 760px)");
+  function syncSnap() {
+    document.querySelectorAll(".snap-row").forEach(function (el) {
+      if (mobileMq.matches) {
+        el.setAttribute("tabindex", "0");
+        el.setAttribute("role", "region");
+        el.setAttribute("aria-label", el.getAttribute("data-label") || "");
+      } else {
+        el.removeAttribute("tabindex");
+        el.removeAttribute("role");
+        el.removeAttribute("aria-label");
+      }
+    });
+  }
+  syncSnap();
+  if (mobileMq.addEventListener) mobileMq.addEventListener("change", syncSnap);
+
+  // Sticky-Aktionsleiste: im Kontaktbereich ausblenden (Formular bleibt frei)
+  var stickyCta = document.getElementById("sticky-cta");
+  var contactSection = document.getElementById("kontakt");
+  if (stickyCta && contactSection && "IntersectionObserver" in window) {
+    var ctaObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        stickyCta.classList.toggle("hide", entry.isIntersecting);
+      });
+    }, { threshold: 0.12 });
+    ctaObserver.observe(contactSection);
+  }
+
   // Formular: nur Demo-Rückmeldung (noch keine echte Übertragung)
   var form = document.getElementById("contact-form");
   if (form) {
