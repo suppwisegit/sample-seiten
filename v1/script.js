@@ -10,28 +10,25 @@
   var btn = document.querySelector(".menu-btn");
   var nav = document.getElementById("main-nav");
   if (btn && nav) {
-    btn.addEventListener("click", function () {
-      var open = nav.classList.toggle("open");
+    function setMenu(open) {
+      nav.classList.toggle("open", open);
       btn.setAttribute("aria-expanded", String(open));
       btn.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
+    }
+    btn.addEventListener("click", function () {
+      setMenu(!nav.classList.contains("open"));
     });
     nav.addEventListener("click", function (e) {
-      if (e.target.closest("a")) {
-        nav.classList.remove("open");
-        btn.setAttribute("aria-expanded", "false");
-        btn.setAttribute("aria-label", "Menü öffnen");
-      }
+      if (e.target.closest("a")) setMenu(false);
     });
     document.addEventListener("click", function (e) {
       if (nav.classList.contains("open") && !nav.contains(e.target) && !btn.contains(e.target)) {
-        nav.classList.remove("open");
-        btn.setAttribute("aria-expanded", "false");
+        setMenu(false);
       }
     });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && nav.classList.contains("open")) {
-        nav.classList.remove("open");
-        btn.setAttribute("aria-expanded", "false");
+        setMenu(false);
         btn.focus();
       }
     });
@@ -58,16 +55,34 @@
   var form = document.getElementById("contact-form");
   if (form) {
     var status = document.getElementById("form-status");
+    function setInvalid(field, invalid) {
+      field.classList.toggle("invalid", invalid);
+      if (invalid) field.setAttribute("aria-invalid", "true");
+      else field.removeAttribute("aria-invalid");
+    }
+    function clearGroup(name) {
+      form.querySelectorAll('input[name="' + name + '"]').forEach(function (f) { setInvalid(f, false); });
+    }
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var required = form.querySelectorAll("[required]");
       var firstInvalid = null;
-      required.forEach(function (field) {
+      var handledGroups = {};
+      form.querySelectorAll("[required]").forEach(function (field) {
         var invalid = false;
-        if (field.type === "checkbox" || field.type === "radio") invalid = !field.checked;
-        else invalid = !field.value.trim();
-        if (field.type === "email" && field.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value)) invalid = true;
-        field.classList.toggle("invalid", invalid);
+        if (field.type === "radio") {
+          if (handledGroups[field.name]) return;
+          handledGroups[field.name] = true;
+          var group = form.querySelectorAll('input[name="' + field.name + '"]');
+          invalid = ![].some.call(group, function (f) { return f.checked; });
+          group.forEach(function (f) { setInvalid(f, invalid); });
+        } else if (field.type === "checkbox") {
+          invalid = !field.checked;
+          setInvalid(field, invalid);
+        } else {
+          invalid = !field.value.trim();
+          if (field.type === "email" && field.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value.trim())) invalid = true;
+          setInvalid(field, invalid);
+        }
         if (invalid && !firstInvalid) firstInvalid = field;
       });
       if (firstInvalid) {
@@ -79,10 +94,16 @@
       status.textContent = "Vielen Dank! Dies ist ein Gestaltungsentwurf – Ihre Nachricht wurde nicht gesendet.";
       status.className = "form-status success";
       form.reset();
-      form.querySelectorAll(".invalid").forEach(function (f) { f.classList.remove("invalid"); });
+      form.querySelectorAll(".invalid").forEach(function (f) { setInvalid(f, false); });
     });
     form.addEventListener("input", function (e) {
-      if (e.target.classList) e.target.classList.remove("invalid");
+      if (!e.target.classList) return;
+      if (e.target.type === "radio") clearGroup(e.target.name);
+      else setInvalid(e.target, false);
+    });
+    form.addEventListener("change", function (e) {
+      if (e.target.type === "radio") clearGroup(e.target.name);
+      else if (e.target.classList) setInvalid(e.target, false);
     });
   }
 })();

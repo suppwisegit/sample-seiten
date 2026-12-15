@@ -12,6 +12,8 @@
   function setMenu(open) {
     if (!nav || !btn) return;
     nav.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
+    document.documentElement.classList.toggle('menu-open', open);
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     btn.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
     if (iconOpen && iconClose) {
@@ -62,35 +64,63 @@
   } else {
     items.forEach(function (el) { el.classList.add('visible'); });
   }
+  /* Sicherheitsnetz: Falls ein Element im Sichtbereich nach 2,5 s noch unsichtbar ist
+     (z. B. Beobachter feuert nicht), wird es ohne Umweg eingeblendet. */
+  window.setTimeout(function () {
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    Array.prototype.forEach.call(items, function (el) {
+      if (el.classList.contains('visible')) return;
+      var r = el.getBoundingClientRect();
+      if (r.top < vh && r.bottom > 0) el.classList.add('visible');
+    });
+  }, 2500);
 
   /* Kontaktformular (Entwurf, ohne Versand): Zustände sauber führen */
   var form = document.getElementById('contact-form');
   var ok = document.getElementById('form-ok');
   if (form && ok) {
     var fields = Array.prototype.slice.call(form.querySelectorAll('input[required]'));
+    var nameF = form.querySelector('#f-name');
+    var mailF = form.querySelector('#f-mail');
+    var boxF = form.querySelector('#f-dsgvo');
     var show = function (text, isError) {
+      ok.setAttribute('role', isError ? 'alert' : 'status');
       ok.textContent = text;
       ok.classList.add('show');
       ok.classList.toggle('err', !!isError);
     };
+    var clearMark = function (f) {
+      f.removeAttribute('aria-invalid');
+      f.removeAttribute('aria-errormessage');
+    };
     fields.forEach(function (f) {
-      f.addEventListener('input', function () {
-        if (f.getAttribute('aria-invalid')) f.removeAttribute('aria-invalid');
-      });
+      f.addEventListener('input', function () { clearMark(f); });
+      f.addEventListener('change', function () { clearMark(f); });
     });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var missing = fields.filter(function (f) { return !f.validity.valid; });
-      if (missing.length) {
-        missing.forEach(function (f) { f.setAttribute('aria-invalid', 'true'); });
-        show('Bitte fülle noch Name, E-Mail-Adresse und das Einverständnis aus.', true);
-        missing[0].focus();
+      var problems = [];
+      var first = null;
+      fields.forEach(function (f) {
+        if (f.validity.valid) { clearMark(f); return; }
+        f.setAttribute('aria-invalid', 'true');
+        f.setAttribute('aria-errormessage', 'form-ok');
+        if (!first) first = f;
+        if (f === mailF && f.value.trim() && f.validity.typeMismatch) problems.push('eine gültige E-Mail-Adresse');
+        else if (f === nameF) problems.push('deinen Namen');
+        else if (f === mailF) problems.push('deine E-Mail-Adresse');
+        else problems.push('das Einverständnis mit der Datenschutzerklärung');
+      });
+      if (first) {
+        var list = problems.length > 1 ? problems.slice(0, -1).join(', ') + ' und ' + problems[problems.length - 1] : problems[0];
+        show('Bitte prüfe noch ' + list + '.', true);
+        first.focus();
         return;
       }
-      var first = form.querySelector('#f-name').value.trim().split(/\s+/)[0];
-      show('Danke' + (first ? ', ' + first : '') + '! Im fertigen Auftritt würde deine Nachricht jetzt an mich gehen. In diesem Entwurf wurde nichts übertragen.', false);
+      var first_ = nameF.value.trim().split(/\s+/)[0];
+      show('Danke' + (first_ ? ', ' + first_ : '') + '! Im fertigen Auftritt würde deine Nachricht jetzt an mich gehen. In diesem Entwurf wurde nichts übertragen.', false);
       form.querySelector('button[type="submit"]').disabled = true;
-      ok.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      ok.focus({ preventScroll: false });
     });
   }
 
