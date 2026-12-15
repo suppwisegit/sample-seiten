@@ -339,6 +339,8 @@ input.invalid,select.invalid,textarea.invalid{border-color:#B04A36;box-shadow:0 
   /* Scroll-Snap-Karusselle: Bilder und Stimmen */
   .media-grid,.voices-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:22px;gap:14px;margin-inline:-22px;padding:6px 22px 16px;scrollbar-width:none;width:auto}
   .media-grid::-webkit-scrollbar,.voices-grid::-webkit-scrollbar{display:none}
+  /* .media-grid IST der .wrap: negative Margen wuerden ihn auf 404 px aufblaehien (Ueberlauf 382 bei 360) -> in Wrap-Breite lassen */
+  .media-grid{width:calc(100% - 44px);margin-inline:auto;padding-inline:0;scroll-padding-inline:0}
   .media-side{display:contents}
   .media-item,.voice-card{flex:0 0 86%;scroll-snap-align:start}
   .media-item img{height:auto;min-height:0;aspect-ratio:4/3;object-fit:cover}
