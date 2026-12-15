@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kerstin Schulz — Coaching &amp; psychologische Beratung in Berlin</title>
 <meta name="description" content="Coaching und psychologische Beratung in Berlin-Friedrichshain und online. Für Menschen, die in einer Übergangsphase Halt, Klarheit oder einfach einen ruhigen Ort zum Sortieren brauchen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,6 +21,7 @@
   <symbol id="i-leafline" viewBox="0 0 300 300"><path d="M40 290C90 220 150 150 250 40"/><path d="M118 200C70 190 48 160 52 118c40 10 60 40 66 82z"/><path d="M150 160c48-10 70-40 66-82-40 10-60 40-66 82z"/><path d="M186 118c-46-8-66-36-62-76 38 10 58 38 62 76z"/><path d="M214 84c42-10 60-38 54-74-36 10-52 36-54 74z"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
   <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
   <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-3.6 3.4-5.8 7-5.8s6.4 2.2 7 5.8"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H9l-4.2 3.4c-.5.4-.8.1-.8-.4z"/></symbol>
@@ -44,6 +45,10 @@
       <a href="#ablauf">Ablauf</a>
       <a href="#stimmen">Stimmen</a>
       <a class="btn btn-primary" href="#kontakt">Kontakt</a>
+      <div class="nav-extra">
+        <a href="tel:+493012345678"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>030 123 456 78</a>
+        <a href="mailto:post@kerstinschulz.de"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg>post@kerstinschulz.de</a>
+      </div>
     </nav>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menü öffnen">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-open" d="M4 7h16M4 12h16M4 17h16"/><path class="ic-close" d="M6 6l12 12M18 6L6 18" style="display:none"/></svg>
@@ -57,12 +62,12 @@
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-leaf" aria-hidden="true"><svg viewBox="0 0 300 300"><use href="#i-leafline"/></svg></div>
     <div class="wrap">
-      <div>
-        <p class="eyebrow reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sprout"/></svg>Coaching &amp; psychologische Beratung · Berlin &amp; online</p>
+      <div class="hero-copy">
+        <p class="eyebrow reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sprout"/></svg><span class="t-long">Coaching &amp; psychologische Beratung · Berlin &amp; online</span><span class="t-short">Coaching &amp; Beratung · Berlin</span></p>
         <h1 id="hero-title" class="reveal">Du musst nicht gleich wissen, <strong>wie es weitergeht.</strong></h1>
-        <p class="lead reveal">Manchmal braucht es keinen Plan, sondern jemanden, der zuhört und mitdenkt. Ich begleite dich in Phasen, in denen sich etwas verschoben hat: im Beruf, in einer Beziehung oder im eigenen Inneren.</p>
+        <p class="lead reveal">Manchmal braucht es keinen Plan, sondern jemanden, der zuhört und mitdenkt. <span class="lead-more">Ich begleite dich in Phasen, in denen sich etwas verschoben hat: im Beruf, in einer Beziehung oder im eigenen Inneren.</span></p>
         <div class="hero-cta reveal">
-          <a class="btn btn-primary" href="#kontakt">Kostenloses Erstgespräch anfragen
+          <a class="btn btn-primary" href="#kontakt"><span class="t-long">Kostenloses Erstgespräch anfragen</span><span class="t-short">Erstgespräch anfragen</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"/></svg>
           </a>
           <a class="btn btn-ghost" href="#angebot">Was ich anbiete</a>
@@ -71,6 +76,12 @@
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>20 Minuten kennenlernen, unverbindlich und kostenlos</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Praxis in Berlin-Friedrichshain oder online per Video</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Termine in der Regel innerhalb von zwei Wochen</li>
+        </ul>
+        <ul class="hero-tiles reveal" aria-label="Auf einen Blick">
+          <li><b>20 Min.</b><span>kostenloses Erstgespräch</span></li>
+          <li><b>Online</b><span>oder in der Praxis in Berlin</span></li>
+          <li><b>2 Wochen</b><span>in der Regel bis zum Termin</span></li>
+          <li><b>Beruf</b><span>Beziehung oder das eigene Innere</span></li>
         </ul>
       </div>
       <div class="hero-media reveal">
@@ -89,29 +100,35 @@
   <!-- Über mich -->
   <section class="band sand tight" id="ueber-mich" aria-labelledby="ueber-title">
     <div class="wrap about-grid">
+      <div class="about-text">
+        <p class="eyebrow reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sprout"/></svg>Über mich</p>
+        <h2 id="ueber-title" class="reveal">Ich höre zu, ohne gleich eine Lösung parat zu haben.</h2>
+        <p class="reveal about-intro"><span class="bio">Vor meiner Selbstständigkeit habe ich zehn Jahre in der Erwachsenenbildung und in einer Berliner Beratungseinrichtung gearbeitet. Dort habe ich eines gelernt: </span>Die meisten Menschen wissen bereits viel über ihre Lage. Was fehlt, ist oft ein Ort, an dem sie es ohne Zeitdruck und ohne Bewertung sortieren können.</p>
+      </div>
       <div class="about-media reveal">
         <div class="about-photo">
-          <img src="assets/praxisraum.jpg" width="1400" height="1008" alt="Heller weißer Raum mit rundem Holztisch, Teekanne, einem Holzstuhl, zwei Pflanzen und einer Bogenlampe." loading="lazy">
+          <img src="assets/praxisraum.jpg" width="1400" height="2100" alt="Heller weißer Raum mit rundem Holztisch, Teekanne, einem Holzstuhl, zwei Pflanzen und einer Bogenlampe." loading="lazy">
         </div>
         <div class="about-portrait">
           <img src="assets/portrait-kerstin.jpg" width="560" height="560" alt="Kerstin Schulz lächelt in die Kamera, im Hintergrund unscharfes Grün." loading="lazy">
         </div>
         <span class="about-chip">Praxis Friedrichshain · Symbolbild</span>
       </div>
-      <div class="about-text">
-        <p class="eyebrow reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sprout"/></svg>Über mich</p>
-        <h2 id="ueber-title" class="reveal">Ich höre zu, ohne gleich eine Lösung parat zu haben.</h2>
-        <p class="reveal">Vor meiner Selbstständigkeit habe ich zehn Jahre in der Erwachsenenbildung und in einer Berliner Beratungseinrichtung gearbeitet. Dort habe ich eines gelernt: Die meisten Menschen wissen bereits viel über ihre Lage. Was fehlt, ist oft ein Ort, an dem sie es ohne Zeitdruck und ohne Bewertung sortieren können.</p>
-        <p class="reveal">Meine Arbeit ist ruhig, konkret und ohne Druck. Ich arbeite mit Methoden aus der systemischen Beratung und der Gesprächsführung, ohne sie zur Schau zu stellen. Und ich sage auch, wenn ich glaube, dass eine Psychotherapie oder eine andere Stelle die bessere Unterstützung ist.</p>
-        <ul class="facts reveal">
+      <div class="about-more" id="about-more" hidden>
+        <p><span class="bio-m">Vor meiner Selbstständigkeit habe ich zehn Jahre in der Erwachsenenbildung und in einer Berliner Beratungseinrichtung gearbeitet. </span>Meine Arbeit ist ruhig, konkret und ohne Druck. Ich arbeite mit Methoden aus der systemischen Beratung und der Gesprächsführung, ohne sie zur Schau zu stellen. Und ich sage auch, wenn ich glaube, dass eine Psychotherapie oder eine andere Stelle die bessere Unterstützung ist.</p>
+        <ul class="facts">
           <li><svg class="check-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Systemische Beraterin (DGSF), Ausbildung 2010–2013</li>
           <li><svg class="check-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Coach-Ausbildung (FU Berlin, Weiterbildung), 2016</li>
           <li><svg class="check-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Mitglied im Coachingbund Berlin-Brandenburg</li>
           <li><svg class="check-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Regelmäßige Supervision und Fortbildung</li>
         </ul>
-        <p class="reveal">Wenn ich nicht arbeite, bin ich meist im Grunewald oder auf dem Wochenmarkt am Boxhagener Platz. Beides hilft mir beim Kopf-Freiwerden, und genau das wünsche ich mir auch für die Menschen, die zu mir kommen.</p>
-        <p class="sign reveal">Kerstin Schulz<small>Coach &amp; psychologische Beraterin, seit 2013 in Berlin</small></p>
+        <p>Wenn ich nicht arbeite, bin ich meist im Grunewald oder auf dem Wochenmarkt am Boxhagener Platz. Beides hilft mir beim Kopf-Freiwerden, und genau das wünsche ich mir auch für die Menschen, die zu mir kommen.</p>
+        <p class="sign">Kerstin Schulz<small>Coach &amp; psychologische Beraterin, seit 2013 in Berlin</small></p>
       </div>
+      <button class="more-btn" type="button" aria-expanded="false" aria-controls="about-more">
+        <span class="t-open">Mehr über mich lesen</span><span class="t-close">Weniger anzeigen</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg>
+      </button>
     </div>
   </section>
 
@@ -125,9 +142,14 @@
       </div>
       <div class="offer-grid">
         <article class="offer featured reveal">
-          <div>
-            <span class="offer-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-person"/></svg></span>
-            <h3>Einzelcoaching</h3>
+          <span class="offer-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-person"/></svg></span>
+          <h3>Einzelcoaching</h3>
+          <p class="teaser">Für eine Entscheidung, eine neue Rolle oder ein Muster, das sich wiederholt.</p>
+          <button class="offer-toggle" type="button" aria-expanded="false" aria-controls="offer-1">
+            <span class="t-open">Details ansehen</span><span class="t-close">Weniger anzeigen</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg>
+          </button>
+          <div class="offer-body" id="offer-1" hidden>
             <p>Für konkrete Fragen im Beruf oder im eigenen Handeln: eine bevorstehende Entscheidung, eine neue Führungsaufgabe, ein Muster, das sich immer wiederholt. Wir arbeiten zielorientiert an einem Thema, meist über vier bis acht Termine.</p>
             <ul class="offer-list">
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>eine Entscheidung ansteht und du dich im Kreis denkst</li>
@@ -140,20 +162,41 @@
         <article class="offer reveal">
           <span class="offer-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chat"/></svg></span>
           <h3>Psychologische Beratung</h3>
-          <p>Wenn es weniger um ein Ziel geht als um das, was gerade schwer ist: anhaltende Unruhe, Selbstzweifel, ein Gefühl von Überlastung. Ich biete Gesprächsraum, Orientierung und, wo nötig, eine Empfehlung für weiterführende Hilfe.</p>
+          <p class="teaser">Wenn es weniger um ein Ziel geht als um das, was gerade schwer ist.</p>
+          <button class="offer-toggle" type="button" aria-expanded="false" aria-controls="offer-2">
+            <span class="t-open">Details ansehen</span><span class="t-close">Weniger anzeigen</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg>
+          </button>
+          <div class="offer-body" id="offer-2" hidden>
+            <p>Wenn es weniger um ein Ziel geht als um das, was gerade schwer ist: anhaltende Unruhe, Selbstzweifel, ein Gefühl von Überlastung. Ich biete Gesprächsraum, Orientierung und, wo nötig, eine Empfehlung für weiterführende Hilfe.</p>
+          </div>
           <ul class="offer-meta"><li>50 Min. · 90 €</li><li>offene Anzahl</li><li>Praxis oder online</li></ul>
         </article>
         <article class="offer reveal">
           <span class="offer-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-pair"/></svg></span>
           <h3>Gespräche zu zweit</h3>
-          <p>Für Paare, Elternteile oder zwei Menschen, die an derselben Stelle nicht weiterkommen. Ich achte darauf, dass beide gehört werden, und helfe, das zu sagen, was zu Hause meist untergeht.</p>
+          <p class="teaser">Für Paare, Elternteile oder zwei Menschen, die an derselben Stelle nicht weiterkommen.</p>
+          <button class="offer-toggle" type="button" aria-expanded="false" aria-controls="offer-3">
+            <span class="t-open">Details ansehen</span><span class="t-close">Weniger anzeigen</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg>
+          </button>
+          <div class="offer-body" id="offer-3" hidden>
+            <p>Für Paare, Elternteile oder zwei Menschen, die an derselben Stelle nicht weiterkommen. Ich achte darauf, dass beide gehört werden, und helfe, das zu sagen, was zu Hause meist untergeht.</p>
+          </div>
           <ul class="offer-meta"><li>80 Min. · 140 €</li><li>nach Vereinbarung</li><li>Praxis oder online</li></ul>
         </article>
         <article class="offer wide reveal">
           <span class="offer-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-walk"/></svg></span>
-          <div>
+          <div class="offer-main">
             <h3>Gehen im Gespräch</h3>
-            <p>Ein Termin an der frischen Luft, 60 bis 90 Minuten durch den Volkspark Friedrichshain oder entlang der Spree. Für viele Menschen fällt nebenbei leichter, was im Sitzen stockt. Bei Regen gehen wir in die Praxis.</p>
+            <p class="teaser">Ein Termin an der frischen Luft, durch den Volkspark Friedrichshain oder entlang der Spree.</p>
+            <button class="offer-toggle" type="button" aria-expanded="false" aria-controls="offer-4">
+              <span class="t-open">Details ansehen</span><span class="t-close">Weniger anzeigen</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg>
+            </button>
+            <div class="offer-body" id="offer-4" hidden>
+              <p>Ein Termin an der frischen Luft, 60 bis 90 Minuten durch den Volkspark Friedrichshain oder entlang der Spree. Für viele Menschen fällt nebenbei leichter, was im Sitzen stockt. Bei Regen gehen wir in die Praxis.</p>
+            </div>
           </div>
           <ul class="offer-meta"><li>75 Min. · 100 €</li><li>Einzel-Setting</li><li>nur vor Ort</li></ul>
         </article>
@@ -169,12 +212,16 @@
         <h2 id="ablauf-title" class="reveal">So beginnt eine Zusammenarbeit</h2>
         <p class="lead reveal">In vier Schritten, ohne Verpflichtung. Du entscheidest nach jedem Termin, ob und wie es weitergeht.</p>
       </div>
-      <ol class="steps">
-        <li class="step reveal"><span class="step-dot" aria-hidden="true">1</span><div><h3>Du meldest dich</h3><p>Per Formular, Telefon oder E-Mail. Ich antworte meist innerhalb von zwei Werktagen und schlage zwei oder drei Terminzeiten vor.</p></div></li>
-        <li class="step reveal"><span class="step-dot" aria-hidden="true">2</span><div><h3>Wir lernen uns kennen</h3><p>20 Minuten, kostenlos, telefonisch oder per Video. Du sagst, worum es geht. Wir schauen, ob ich die richtige Person dafür bin.</p></div></li>
-        <li class="step reveal"><span class="step-dot" aria-hidden="true">3</span><div><h3>Erster Termin</h3><p>Wir ordnen dein Thema und legen fest, woran wir arbeiten wollen. Manchmal ist dieser Termin schon eine spürbare Erleichterung.</p></div></li>
-        <li class="step reveal"><span class="step-dot" aria-hidden="true">4</span><div><h3>Wir bleiben im Gespräch</h3><p>Meist im Abstand von zwei bis drei Wochen. Zwischendurch schauen wir gemeinsam, ob wir noch am richtigen Punkt sind.</p></div></li>
+      <ol class="steps" id="steps">
+        <li class="step reveal"><span class="step-dot" aria-hidden="true">1</span><div><h3>Du meldest dich</h3><p><span class="s1">Per Formular, Telefon oder E-Mail.</span> <span class="s2">Ich antworte meist innerhalb von zwei Werktagen und schlage zwei oder drei Terminzeiten vor.</span></p></div></li>
+        <li class="step reveal"><span class="step-dot" aria-hidden="true">2</span><div><h3>Wir lernen uns kennen</h3><p><span class="s1">20 Minuten, kostenlos, telefonisch oder per Video.</span> <span class="s2">Du sagst, worum es geht. Wir schauen, ob ich die richtige Person dafür bin.</span></p></div></li>
+        <li class="step reveal"><span class="step-dot" aria-hidden="true">3</span><div><h3>Erster Termin</h3><p><span class="s1">Wir ordnen dein Thema und legen fest, woran wir arbeiten wollen.</span> <span class="s2">Manchmal ist dieser Termin schon eine spürbare Erleichterung.</span></p></div></li>
+        <li class="step reveal"><span class="step-dot" aria-hidden="true">4</span><div><h3>Wir bleiben im Gespräch</h3><p><span class="s1">Meist im Abstand von zwei bis drei Wochen.</span> <span class="s2">Zwischendurch schauen wir gemeinsam, ob wir noch am richtigen Punkt sind.</span></p></div></li>
       </ol>
+      <button class="more-btn steps-more" type="button" aria-expanded="false" aria-controls="steps">
+        <span class="t-open">Mehr zum Ablauf</span><span class="t-close">Weniger anzeigen</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg>
+      </button>
     </div>
   </section>
 
@@ -198,7 +245,7 @@
         <p class="eyebrow reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sprout"/></svg>Stimmen</p>
         <h2 id="stimmen-title" class="reveal">Was Menschen nach dem Abschluss berichten</h2>
       </div>
-      <div class="testi-grid">
+      <div class="testi-grid" id="testi-track" tabindex="0" role="group" aria-roledescription="Karussell" aria-label="Drei Stimmen, zum Wischen oder mit den Pfeiltasten">
         <article class="testi reveal">
           <span class="q" aria-hidden="true">„</span>
           <p>Ich kam mit der Frage, ob ich meinen Job kündigen soll, und habe nach sechs Terminen gemerkt, dass die Frage eigentlich eine andere war. Kerstin hat nie gedrängt, aber immer wieder genau nachgefragt.</p>
@@ -214,6 +261,11 @@
           <p>Die Termine im Park waren für mich der Einstieg. Gehen macht das Reden leichter. Mittlerweile sind wir drinnen, und wir reden über Dinge, die ich zwanzig Jahre vermieden habe.</p>
           <footer>Daniel R.<span>Gehen im Gespräch, laufend</span></footer>
         </article>
+      </div>
+      <div class="testi-dots" role="group" aria-label="Stimme auswählen">
+        <button type="button" aria-label="Stimme 1 von 3" aria-current="true"></button>
+        <button type="button" aria-label="Stimme 2 von 3"></button>
+        <button type="button" aria-label="Stimme 3 von 3"></button>
       </div>
       <p class="testi-note reveal">Beispielstimmen für diesen Entwurf, anonymisiert dargestellt. Vor dem Livegang stehen hier echte Rückmeldungen, die mit Einverständnis veröffentlicht werden.</p>
     </div>
@@ -278,6 +330,11 @@
     </div>
   </section>
 </main>
+
+<nav class="actionbar" id="actionbar" aria-label="Schnelle Kontaktwege">
+  <a class="ab-btn ab-primary" href="#kontakt">Erstgespräch anfragen</a>
+  <a class="ab-btn ab-ghost" href="tel:+493012345678" aria-label="Anrufen"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg><span class="t">Anrufen</span></a>
+</nav>
 
 <footer class="site">
   <div class="wrap">
