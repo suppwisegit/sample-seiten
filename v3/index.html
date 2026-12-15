@@ -9,11 +9,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.add("js");</script>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23121417'/%3E%3Crect x='0' y='27' width='32' height='5' fill='%232338e6'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-weight='700' font-size='20' fill='%23eeebe2' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 </head>
-<body class="page-home">
+<body>
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
 <header class="site-header" id="top">
@@ -31,11 +30,6 @@
       <a href="#ablauf"><sup>03</sup>Ablauf</a>
       <a href="#stimmen"><sup>04</sup>Stimmen</a>
       <a class="nav-cta" href="#kontakt">Erstgespräch <span aria-hidden="true">→</span></a>
-      <div class="menu-foot">
-        <p>Direkter Kontakt</p>
-        <a href="tel:+493012345678">030 / 12 34 56 78</a>
-        <a href="mailto:kontakt@kerstinschulz.de">kontakt@kerstinschulz.de</a>
-      </div>
     </nav>
   </div>
 </header>
@@ -49,8 +43,7 @@
         <p class="eyebrow light"><span class="rule" aria-hidden="true"></span>Coaching &amp; psychologische Beratung · Berlin-Charlottenburg</p>
         <h1 id="hero-title">Raum für <em>Klarheit.</em></h1>
         <p class="hero-sub">Ruhig, auf Augenhöhe.</p>
-        <p class="hero-lead m-collapse-text" id="heroLead">Manche Themen lassen sich nicht allein zu Ende denken. In meiner Praxis in Berlin begleite ich Menschen in Phasen des Umbruchs, der Entscheidung und der Neuorientierung — strukturiert, vertraulich und ohne vorgefertigte Antworten.</p>
-        <button class="m-toggle" type="button" aria-expanded="false" aria-controls="heroLead" data-toggle="heroLead" data-label-open="Weniger lesen" data-label-closed="Mehr lesen">Mehr lesen</button>
+        <p class="hero-lead">Manche Themen lassen sich nicht allein zu Ende denken. In meiner Praxis in Berlin begleite ich Menschen in Phasen des Umbruchs, der Entscheidung und der Neuorientierung — strukturiert, vertraulich und ohne vorgefertigte Antworten.</p>
         <div class="hero-actions">
           <a class="btn btn-accent" href="#kontakt">Kostenfreies Erstgespräch <span aria-hidden="true">→</span></a>
           <a class="btn btn-outline" href="#angebot">Angebot ansehen</a>
@@ -108,9 +101,8 @@
             <div><dt>Fortlaufend</dt><dd>[Platzhalter: Intervision und Fachsupervision]</dd></div>
           </dl>
         </div>
-        <button class="m-toggle" type="button" aria-expanded="false" data-toggle-parent="about-text" data-label-open="Weniger anzeigen" data-label-closed="Mehr lesen">Mehr lesen</button>
       </div>
-      <div class="about-media reveal" id="aboutMedia">
+      <div class="about-media reveal">
         <figure class="about-img-main">
           <div class="duo">
             <img src="assets/gespraech.jpg" alt="Beratungsgespräch in einem hellen Raum: Eine Beraterin notiert etwas auf einem Block, während ihr Gegenüber gestikuliert" width="1200" height="800" loading="lazy">
@@ -122,11 +114,6 @@
           </div>
           <figcaption>Notizen aus den Sitzungen gehören Ihnen — sie verlassen den Raum nicht.</figcaption>
         </figure>
-      </div>
-      <div class="m-carousel-nav" data-carousel="aboutMedia" aria-label="Bilder blättern">
-        <button type="button" class="m-carousel-btn" data-carousel-prev aria-label="Vorheriges Bild">←</button>
-        <span class="m-carousel-count" aria-live="polite">1 / 2</span>
-        <button type="button" class="m-carousel-btn" data-carousel-next aria-label="Nächstes Bild">→</button>
       </div>
     </div>
   </section>
@@ -143,49 +130,44 @@
     </div>
 
     <ol class="service-list">
-      <li class="service reveal" id="service-1">
+      <li class="service reveal">
         <span class="service-no">I</span>
         <div class="service-body">
           <h3>Psychologische Beratung</h3>
           <p>Für Lebensphasen, in denen vieles auf einmal unsicher wird: Trennung, Krankheit in der Familie, Trauer, innere Unruhe. Wir sortieren, was gerade trägt — und was nicht mehr. Das Ziel ist kein Befund, sondern ein gangbarer Weg.</p>
           <ul class="tags"><li>Lebens- &amp; Sinnfragen</li><li>Belastung &amp; Erschöpfung</li><li>Beziehungen &amp; Konflikte</li></ul>
-          <button class="m-toggle" type="button" aria-expanded="false" data-toggle-parent="service" data-label-open="Details schließen" data-label-closed="Details ansehen">Details ansehen</button>
         </div>
         <p class="service-meta"><strong>50 Min.</strong><span>Einzelsitzung · 95 €</span></p>
       </li>
-      <li class="service reveal" id="service-2">
+      <li class="service reveal">
         <span class="service-no">II</span>
         <div class="service-body">
           <h3>Coaching bei Umbruch &amp; Neuorientierung</h3>
           <p>Wenn ein Job nicht mehr passt, eine Entscheidung ansteht oder der nächste berufliche Schritt mutig ausfallen darf: Systemisches Coaching gibt Ihrer Situation Struktur — von der Standortbestimmung bis zur konkreten Umsetzung über mehrere Sitzungen.</p>
           <ul class="tags"><li>Berufliche Neuorientierung</li><li>Entscheidungsfindung</li><li>Selbstführung &amp; Klarheit</li></ul>
-          <button class="m-toggle" type="button" aria-expanded="false" data-toggle-parent="service" data-label-open="Details schließen" data-label-closed="Details ansehen">Details ansehen</button>
         </div>
         <p class="service-meta"><strong>50 Min.</strong><span>Paket auf Anfrage</span></p>
       </li>
-      <li class="service reveal" id="service-3">
+      <li class="service reveal">
         <span class="service-no">III</span>
         <div class="service-body">
           <h3>Stress, Druck &amp; Resilienz</h3>
           <p>Daueranspannung lässt sich nicht wegatmen — aber sie lässt sich verstehen und abbauen. Gemeinsam entwickeln wir Strategien für Arbeitsalltag und Privatleben: Prioritäten, Grenzen, Erholung und ein Umgang mit Druck, der zu Ihnen passt statt zu einer Methode von der Stange.</p>
           <ul class="tags"><li>Umgang mit Druck</li><li>Pausen &amp; Erholung</li><li>Grenzen setzen</li></ul>
-          <button class="m-toggle" type="button" aria-expanded="false" data-toggle-parent="service" data-label-open="Details schließen" data-label-closed="Details ansehen">Details ansehen</button>
         </div>
         <p class="service-meta"><strong>50 Min.</strong><span>Einzelsitzung · 95 €</span></p>
       </li>
-      <li class="service reveal" id="service-4">
+      <li class="service reveal">
         <span class="service-no">IV</span>
         <div class="service-body">
           <h3>Paarberatung</h3>
           <p>Wenn Gespräche immer an derselben Stelle enden, begleite ich Paare dabei, festgefahrene Muster zu erkennen und wieder in Kontakt zu kommen — auch in Phasen des Übergangs wie Trennung, Elternschaft oder Neuanfang. Vertraulich, strukturiert, ohne Parteinahme.</p>
           <ul class="tags"><li>Kommunikation</li><li>Konfliktklärung</li><li>Trennung &amp; Neuanfang</li></ul>
-          <button class="m-toggle" type="button" aria-expanded="false" data-toggle-parent="service" data-label-open="Details schließen" data-label-closed="Details ansehen">Details ansehen</button>
         </div>
         <p class="service-meta"><strong>75 Min.</strong><span>Paarsitzung · 140 €</span></p>
       </li>
     </ol>
-    <p class="offer-note reveal m-collapse-text" id="offerNote">Alle Preise verstehen sich inkl. MwSt. Die Kosten übernehmen Sie selbst — so bleibt die Beratung frei von Meldungen an Versicherungen oder Arbeitgeber. Auf Anfrage biete ich einen begrenzten Anteil an ermäßigten Plätzen an.</p>
-    <button class="m-toggle" type="button" aria-expanded="false" aria-controls="offerNote" data-toggle="offerNote" data-label-open="Weniger lesen" data-label-closed="Mehr lesen">Mehr lesen</button>
+    <p class="offer-note reveal">Alle Preise verstehen sich inkl. MwSt. Die Kosten übernehmen Sie selbst — so bleibt die Beratung frei von Meldungen an Versicherungen oder Arbeitgeber. Auf Anfrage biete ich einen begrenzten Anteil an ermäßigten Plätzen an.</p>
   </section>
 
   <!-- BILD-BAND BERLIN -->
@@ -209,37 +191,32 @@
         <h2 id="process-title">So beginnt <em>eine Zusammenarbeit.</em></h2>
       </div>
     </div>
-    <ol class="steps" id="processSteps">
+    <ol class="steps">
       <li class="reveal">
         <span class="step-no">01</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10" stroke-linecap="round"/></svg>
         <h3>Erstkontakt</h3>
-        <p class="step-short">Sie schreiben mir kurz Ihr Anliegen oder rufen an.</p>
-        <p class="step-full">Sie schreiben mir kurz Ihr Anliegen oder rufen an. Ich melde mich in der Regel innerhalb von zwei Werktagen — persönlich, nicht per Automat.</p>
+        <p>Sie schreiben mir kurz Ihr Anliegen oder rufen an. Ich melde mich in der Regel innerhalb von zwei Werktagen — persönlich, nicht per Automat.</p>
       </li>
       <li class="reveal">
         <span class="step-no">02</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z" stroke-linejoin="round"/></svg>
         <h3>Kennenlernen</h3>
-        <p class="step-short">20 Minuten, kostenfrei und unverbindlich: Wir klären Ihr Thema und offene Fragen.</p>
-        <p class="step-full">20 Minuten, kostenfrei und unverbindlich: Wir klären Ihr Thema, offene Fragen — und ob meine Arbeitsweise zu Ihnen passt. Ein Nein ist hier völlig in Ordnung.</p>
+        <p>20 Minuten, kostenfrei und unverbindlich: Wir klären Ihr Thema, offene Fragen — und ob meine Arbeitsweise zu Ihnen passt. Ein Nein ist hier völlig in Ordnung.</p>
       </li>
       <li class="reveal">
         <span class="step-no">03</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3" stroke-linecap="round"/></svg>
         <h3>Regelmäßige Sitzungen</h3>
-        <p class="step-short">Meist alle ein bis zwei Wochen, 50 Minuten.</p>
-        <p class="step-full">Meist alle ein bis zwei Wochen, 50 Minuten. Wir arbeiten an Ihrem Thema mit klaren Zwischenzielen — und überprüfen regelmäßig, ob es noch stimmt, was wir tun.</p>
+        <p>Meist alle ein bis zwei Wochen, 50 Minuten. Wir arbeiten an Ihrem Thema mit klaren Zwischenzielen — und überprüfen regelmäßig, ob es noch stimmt, was wir tun.</p>
       </li>
       <li class="reveal">
         <span class="step-no">04</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <h3>Abschluss &amp; Ausblick</h3>
-        <p class="step-short">Wenn das Thema für Sie geklärt ist, schließen wir bewusst ab.</p>
-        <p class="step-full">Wenn das Thema für Sie geklärt ist, schließen wir bewusst ab — mit einer Zusammenfassung dessen, was sich verändert hat, und dem, was Sie selbst tragen können.</p>
+        <p>Wenn das Thema für Sie geklärt ist, schließen wir bewusst ab — mit einer Zusammenfassung dessen, was sich verändert hat, und dem, was Sie selbst tragen können.</p>
       </li>
     </ol>
-    <button class="m-toggle" type="button" aria-expanded="false" aria-controls="processSteps" data-toggle="processSteps" data-label-open="Kompakt anzeigen" data-label-closed="Ausführliche Schritte anzeigen">Ausführliche Schritte anzeigen</button>
     <figure class="process-img reveal">
       <div class="duo">
         <img src="assets/raum.jpg" alt="Ruhiger Beratungsraum mit Sessel, warmem Lampenlicht und einer Grünpflanze" width="1200" height="600" loading="lazy">
@@ -258,7 +235,7 @@
       </div>
       <p class="section-note">Beispielstimmen für diesen Entwurf — Namen und Zitate sind Platzhalter und müssen vor Livegang durch echte, freigegebene Rückmeldungen ersetzt werden.</p>
     </div>
-    <div class="quotes" id="quotesCarousel">
+    <div class="quotes">
       <blockquote class="quote reveal">
         <p>„Ich kam mit dem Gefühl, festzustecken — beruflich wie privat. Frau Schulz hat nichts für mich entschieden, aber sie hat mir geholfen, meine eigenen Entscheidungen endlich zu sehen. Nach acht Sitzungen hatte ich einen Plan und, wichtiger, die Ruhe, ihn zu gehen.“</p>
         <footer><strong>Martina R., 47</strong><span>Coaching bei beruflicher Neuorientierung</span></footer>
@@ -272,11 +249,6 @@
         <footer><strong>Sara &amp; Ben, 34 &amp; 36</strong><span>Paarberatung</span></footer>
       </blockquote>
     </div>
-    <div class="m-carousel-nav" data-carousel="quotesCarousel" aria-label="Stimmen blättern">
-      <button type="button" class="m-carousel-btn" data-carousel-prev aria-label="Vorherige Stimme">←</button>
-      <span class="m-carousel-count" aria-live="polite">1 / 3</span>
-      <button type="button" class="m-carousel-btn" data-carousel-next aria-label="Nächste Stimme">→</button>
-    </div>
     <p class="section-outro reveal">Zwischen den Sitzungen zählt der Alltag. Mein Angebot endet nicht an der Praxistür — es soll in Ihrem Leben weiterwirken.</p>
   </section>
 
@@ -287,17 +259,12 @@
         <p class="eyebrow"><span class="rule" aria-hidden="true"></span>Kontakt</p>
         <h2 id="contact-title">Sprechen wir <em>darüber.</em></h2>
         <p>Das Erstgespräch (ca. 20 Minuten) ist kostenfrei und unverbindlich — telefonisch oder per Video. Erzählen Sie mir in zwei, drei Sätzen, worum es geht; ich melde mich innerhalb von zwei Werktagen.</p>
-        <div class="m-contact-actions">
-          <a class="btn btn-accent" href="tel:+493012345678">Anrufen</a>
-          <a class="btn btn-outline-dark" href="mailto:kontakt@kerstinschulz.de">E-Mail schreiben</a>
-        </div>
-        <address id="contactAddress">
+        <address>
           <div><span>Praxis</span><strong>Berlin-Charlottenburg</strong><small>Adresse erhalten Sie nach der Anmeldung</small></div>
           <div><span>Telefon</span><a href="tel:+493012345678">030 / 12 34 56 78</a><small>Mo–Fr, 9–17 Uhr · Anrufbeantworter außerhalb</small></div>
           <div><span>E-Mail</span><a href="mailto:kontakt@kerstinschulz.de">kontakt@kerstinschulz.de</a><small>Antwort i. d. R. innerhalb von 48 Std.</small></div>
           <div><span>Zeiten</span><strong>Termine nach Vereinbarung</strong><small>Abends begrenzt verfügbar</small></div>
         </address>
-        <button class="m-toggle" type="button" aria-expanded="false" aria-controls="contactAddress" data-toggle-parent="contact-info" data-label-open="Kontaktdaten ausblenden" data-label-closed="Kontaktdaten anzeigen">Kontaktdaten anzeigen</button>
         <p class="contact-hinweis">Hinweis: Bei akuten Krisen oder Suizidgedanken wenden Sie sich bitte an den Krisendienst Berlin (030&nbsp;390&nbsp;63&nbsp;00) oder die Telefonseelsorge (0800&nbsp;111&nbsp;0&nbsp;111). Meine Beratung ersetzt keine Psychotherapie und keine Notfallversorgung.</p>
       </div>
 
@@ -370,13 +337,6 @@
     <a href="#top">Nach oben <span aria-hidden="true">↑</span></a>
   </div>
 </footer>
-
-<div class="mobile-bar" role="region" aria-label="Schnellkontakt">
-  <a class="mobile-bar-main" href="#kontakt">Kostenfreies Erstgespräch <span aria-hidden="true">→</span></a>
-  <a class="mobile-bar-call" href="tel:+493012345678" aria-label="Anrufen: 030 / 12 34 56 78">
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5 9 8l-2.2 2.2a13 13 0 0 0 6.9 6.9L16 15l4.5 2.4v2.1a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 2.5 5.7a2 2 0 0 1 2-2.2h2.1Z"/></svg>
-  </a>
-</div>
 
 <script src="script.js"></script>
 </body>
