@@ -34,7 +34,7 @@
 
   if (btn && nav) {
     btn.addEventListener("click", function () {
-      setMenu(!nav.classList.contains("open"), false);
+      setMenu(!nav.classList.contains("open"), true);
     });
     nav.addEventListener("click", function (e) {
       if (e.target.closest("a")) closeMenu(false);

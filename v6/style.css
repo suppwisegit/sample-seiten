@@ -52,7 +52,7 @@ p{margin:0 0 1em;max-width:68ch}
 /* Header */
 .site-header{position:sticky;top:0;z-index:120;background:var(--paper);border-bottom:1px solid var(--greige)}
 .header-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0;min-height:72px}
-.brand{text-decoration:none;color:var(--ink);flex:none}
+.brand{text-decoration:none;color:var(--ink);flex:none;min-height:44px}
 .brand-text{font-family:var(--serif);font-size:1.22rem;line-height:1.15;display:block}
 .brand-text small{display:block;font-family:var(--sans);font-size:.66rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--mauve-dark);margin-top:3px}
 .menu-btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;min-width:48px;background:none;border:1px solid var(--greige);color:var(--ink);font:inherit;font-size:.92rem;font-weight:600;padding:10px 14px;cursor:pointer}
@@ -92,7 +92,7 @@ p{margin:0 0 1em;max-width:68ch}
 .numbered-list{margin:22px 0 0;padding:0;list-style:none;border-top:1px solid var(--greige)}
 .numbered-list li{padding:14px 0 14px 38px;position:relative;border-bottom:1px solid var(--greige);counter-increment:item;max-width:68ch}
 .numbered-list{counter-reset:item}
-.numbered-list li::before{content:counter(item,decimal-leading-zero);position:absolute;left:0;top:16px;font-family:var(--serif);font-size:1.05rem;color:var(--mauve-dark)}
+.numbered-list li::before{content:counter(item,decimal-leading-zero);position:absolute;left:0;top:16px;font-family:var(--serif);font-size:1.05rem;color:var(--mauve-on-sand)}
 
 /* Leistungen: redaktionelle Liste mit Details, auch am Desktop ausklappbar */
 .offer-list{border-top:2px solid var(--ink)}
