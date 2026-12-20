@@ -1,4 +1,4 @@
-// v5 Bild und Weite: Menue, Einblendung und Kontaktformular
+// v5 Bild und Weite, Kurzfassung: Menue, Einblendung, Sticky-Button und Kontaktformular
 (function () {
   "use strict";
 
@@ -97,7 +97,7 @@
     revealEls.forEach(function (el) { observer.observe(el); });
   }
 
-  // Sticky-Aktionsleiste im Kontaktbereich ausblenden
+  // Sticky-Button im Kontaktbereich ausblenden
   var stickyCta = document.getElementById("sticky-cta");
   var contactSection = document.getElementById("kontakt");
   if (stickyCta && contactSection && "IntersectionObserver" in window) {
@@ -116,12 +116,7 @@
 
     function errorElFor(field) {
       var id = field.getAttribute("aria-describedby");
-      if (id) {
-        var byId = document.getElementById(id);
-        if (byId) return byId;
-      }
-      if (field.name === "setting") return document.getElementById("err-setting");
-      return null;
+      return id ? document.getElementById(id) : null;
     }
 
     function setInvalid(field, invalid) {
@@ -132,20 +127,12 @@
       if (err) err.hidden = !invalid;
     }
 
-    function clearGroup(name) {
-      form.querySelectorAll('input[name="' + name + '"]').forEach(function (f) { setInvalid(f, false); });
-    }
-
     function validate() {
       var firstInvalid = null;
-      var handled = {};
-
       var name = form.querySelector("#f-name");
       var email = form.querySelector("#f-email");
-      var topic = form.querySelector("#f-topic");
       var message = form.querySelector("#f-message");
       var privacy = form.querySelector("#f-privacy");
-      var settingGroup = form.querySelectorAll('input[name="setting"]');
 
       function mark(field, invalid) {
         setInvalid(field, invalid);
@@ -155,13 +142,7 @@
       mark(name, !name.value.trim());
       var emailValue = email.value.trim();
       mark(email, !emailValue || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue));
-      mark(topic, !topic.value);
       mark(message, !message.value.trim());
-
-      var settingChosen = Array.prototype.some.call(settingGroup, function (f) { return f.checked; });
-      settingGroup.forEach(function (f) { setInvalid(f, !settingChosen); });
-      if (!settingChosen && !firstInvalid) firstInvalid = settingGroup[0];
-
       mark(privacy, !privacy.checked);
 
       return firstInvalid;
@@ -179,25 +160,10 @@
 
       var name = form.querySelector("#f-name").value.trim();
       var email = form.querySelector("#f-email").value.trim();
-      var phone = form.querySelector("#f-phone").value.trim();
-      var topic = form.querySelector("#f-topic").value;
-      var setting = "";
-      form.querySelectorAll('input[name="setting"]').forEach(function (f) {
-        if (f.checked) setting = f.value;
-      });
       var message = form.querySelector("#f-message").value.trim();
 
-      var subject = "Anfrage über die Website: " + topic;
-      var lines = [
-        "Name: " + name,
-        "E-Mail: " + email
-      ];
-      if (phone) lines.push("Telefon: " + phone);
-      lines.push("Anliegen: " + topic);
-      lines.push("Bevorzugte Form: " + setting);
-      lines.push("");
-      lines.push(message);
-      var body = lines.join("\n");
+      var subject = "Anfrage über die Website: " + name;
+      var body = "Name: " + name + "\nE-Mail: " + email + "\n\n" + message;
 
       status.textContent = "Ihr Mailprogramm wird mit der vorbereiteten Nachricht geöffnet. Bitte prüfen Sie die Angaben dort und senden Sie die Nachricht ab.";
       status.className = "form-status success";
@@ -205,13 +171,10 @@
     });
 
     form.addEventListener("input", function (e) {
-      if (!e.target.classList) return;
-      if (e.target.type === "radio") clearGroup(e.target.name);
-      else setInvalid(e.target, false);
+      if (e.target.classList) setInvalid(e.target, false);
     });
     form.addEventListener("change", function (e) {
-      if (e.target.type === "radio") clearGroup(e.target.name);
-      else if (e.target.classList) setInvalid(e.target, false);
+      if (e.target.classList) setInvalid(e.target, false);
     });
   }
 })();
