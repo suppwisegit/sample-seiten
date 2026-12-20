@@ -87,15 +87,13 @@
     ctaObserver.observe(contactSection);
   }
 
-  // Kontaktformular: eigene Fehlermeldungen, Absenden per Mailprogramm
+  // Kontaktformular (Name, E-Mail, Nachricht, Datenschutz): eigene Fehlermeldungen, Absenden per Mailprogramm
   var form = document.getElementById("contact-form");
   if (form) {
     var status = document.getElementById("form-status");
     var errors = {
       "f-name": document.getElementById("err-name"),
       "f-email": document.getElementById("err-email"),
-      "f-topic": document.getElementById("err-topic"),
-      "err-setting": document.getElementById("err-setting"),
       "f-message": document.getElementById("err-message"),
       "f-privacy": document.getElementById("err-privacy")
     };
@@ -120,23 +118,14 @@
       }
       var name = document.getElementById("f-name");
       var email = document.getElementById("f-email");
-      var topic = document.getElementById("f-topic");
       var message = document.getElementById("f-message");
       var privacy = document.getElementById("f-privacy");
-      var radios = form.querySelectorAll('input[name="setting"]');
 
       var valid = true;
       if (!name.value.trim()) { mark(name); showError("f-name", true); valid = false; } else showError("f-name", false);
 
       var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
       if (!emailOk) { mark(email); showError("f-email", true); valid = false; } else showError("f-email", false);
-
-      if (!topic.value) { mark(topic); showError("f-topic", true); valid = false; } else showError("f-topic", false);
-
-      var settingOk = Array.prototype.some.call(radios, function (r) { return r.checked; });
-      radios.forEach(function (r) { setInvalid(r, !settingOk); });
-      if (!settingOk) { showError("err-setting", true); if (!firstInvalid) firstInvalid = radios[0]; valid = false; }
-      else showError("err-setting", false);
 
       if (!message.value.trim()) { mark(message); showError("f-message", true); valid = false; } else showError("f-message", false);
 
@@ -155,20 +144,13 @@
       }
       var name = document.getElementById("f-name").value.trim();
       var email = document.getElementById("f-email").value.trim();
-      var phone = document.getElementById("f-phone").value.trim();
-      var topic = document.getElementById("f-topic").value;
-      var settingEl = form.querySelector('input[name="setting"]:checked');
-      var setting = settingEl ? settingEl.value : "";
       var message = document.getElementById("f-message").value.trim();
-      var subject = "Anfrage über Website: " + topic;
+      var subject = "Anfrage über Website";
       var body = [
         "Name: " + name,
         "E-Mail: " + email,
-        "Telefon: " + (phone || "nicht angegeben"),
-        "Anliegen: " + topic,
-        "Bevorzugte Form: " + setting,
         "",
-        "Ihre Nachricht:",
+        "Nachricht:",
         message
       ].join("\n");
       status.textContent = "Ihr Mailprogramm wird mit der vorbereiteten Nachricht geöffnet. Bitte prüfen Sie die Angaben dort und senden Sie die Nachricht ab.";
@@ -176,22 +158,10 @@
       window.location.href = "mailto:kontakt@kerstinschulz.de?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     });
     form.addEventListener("input", function (e) {
-      var target = e.target;
-      if (target.name === "setting") {
-        form.querySelectorAll('input[name="setting"]').forEach(function (r) { setInvalid(r, false); });
-        showError("err-setting", false);
-      } else if (target.classList) {
-        clearField(target);
-      }
+      if (e.target && e.target.classList) clearField(e.target);
     });
     form.addEventListener("change", function (e) {
-      var target = e.target;
-      if (target.name === "setting") {
-        form.querySelectorAll('input[name="setting"]').forEach(function (r) { setInvalid(r, false); });
-        showError("err-setting", false);
-      } else if (target.id === "f-topic" || target.id === "f-privacy") {
-        clearField(target);
-      }
+      if (e.target && e.target.id === "f-privacy") clearField(e.target);
     });
   }
 })();
