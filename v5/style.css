@@ -290,3 +290,9 @@ input.invalid,textarea.invalid{border:2px solid var(--mauve-dark)}
   .site-footer{padding:48px 0 28px}
   .subpage{padding:80px 0 128px}
 }
+
+/* Ab 760 px übernimmt der Kontakt-Knopf der Kopfzeile: kein Sticky-Button, kein Platz darunter */
+@media (min-width:760px){
+  .sticky-cta{display:none}
+  body,body.mit-sticky{padding-bottom:0}
+}
