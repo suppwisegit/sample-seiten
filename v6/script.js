@@ -101,126 +101,62 @@
     var status = document.getElementById("form-status");
     var nameField = document.getElementById("f-name");
     var emailField = document.getElementById("f-email");
-    var phoneField = document.getElementById("f-phone");
-    var topicField = document.getElementById("f-topic");
     var messageField = document.getElementById("f-message");
     var privacyField = document.getElementById("f-privacy");
 
-    function setError(field, errId, invalid) {
-      var err = document.getElementById(errId);
+    var checks = [
+      { field: nameField, err: "err-f-name", valid: function () { return nameField.value.trim().length > 0; } },
+      { field: emailField, err: "err-f-email", valid: function () { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailField.value.trim()); } },
+      { field: messageField, err: "err-f-message", valid: function () { return messageField.value.trim().length > 0; } },
+      { field: privacyField, err: "err-f-privacy", valid: function () { return privacyField.checked; } }
+    ];
+
+    function setError(check, invalid) {
+      var err = document.getElementById(check.err);
       if (err) err.hidden = !invalid;
-      if (field) {
-        field.classList.toggle("invalid", invalid);
-        if (invalid) field.setAttribute("aria-invalid", "true");
-        else field.removeAttribute("aria-invalid");
-      }
+      check.field.classList.toggle("invalid", invalid);
+      if (invalid) check.field.setAttribute("aria-invalid", "true");
+      else check.field.removeAttribute("aria-invalid");
     }
 
-    function checkedSetting() {
-      var checked = form.querySelector('input[name="setting"]:checked');
-      return checked ? checked.value : "";
-    }
-
-    function validate(showErrors) {
-      var firstInvalid = null;
-      var emailValue = emailField.value.trim();
-      var checks = [
-        { field: nameField, err: "err-f-name", ok: nameField.value.trim().length > 0 },
-        { field: emailField, err: "err-f-email", ok: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue) },
-        { field: topicField, err: "err-f-topic", ok: topicField.value.trim() !== "" },
-        { field: messageField, err: "err-f-message", ok: messageField.value.trim().length > 0 },
-        { field: privacyField, err: "err-f-privacy", ok: privacyField.checked }
-      ];
-      // Radio-Gruppe
-      var radios = form.querySelectorAll('input[name="setting"]');
-      var settingOk = checkedSetting() !== "";
-      if (showErrors) {
-        checks.forEach(function (c) {
-          setError(c.field, c.err, !c.ok);
-          if (!c.ok && !firstInvalid) firstInvalid = c.field;
-        });
-        setError(null, "err-f-setting", !settingOk);
-        radios.forEach(function (r) {
-          r.classList.toggle("invalid", !settingOk);
-          if (!settingOk) r.setAttribute("aria-invalid", "true");
-          else r.removeAttribute("aria-invalid");
-        });
-        if (!settingOk && !firstInvalid) firstInvalid = radios[0];
-        // Reihenfolge der Fokussierung am Formular ausrichten
-        var ordered = [nameField, emailField, topicField, radios[0], messageField, privacyField];
-        for (var i = 0; i < checks.length; i++) {
-          if (!checks[i].ok) { firstInvalid = checks[i].field; break; }
-        }
-        if (!settingOk) {
-          var settingIndex = ordered.indexOf(radios[0]);
-          var earlierInvalid = false;
-          checks.forEach(function (c) {
-            if (!c.ok && ordered.indexOf(c.field) < settingIndex) earlierInvalid = true;
-          });
-          if (!earlierInvalid) firstInvalid = radios[0];
-        }
-      }
-      return { valid: checks.every(function (c) { return c.ok; }) && settingOk, firstInvalid: firstInvalid };
+    function clearError(field) {
+      checks.forEach(function (c) {
+        if (c.field === field) setError(c, false);
+      });
     }
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var result = validate(true);
-      if (!result.valid) {
+      var firstInvalid = null;
+      checks.forEach(function (c) {
+        var ok = c.valid();
+        setError(c, !ok);
+        if (!ok && !firstInvalid) firstInvalid = c.field;
+      });
+      if (firstInvalid) {
         status.textContent = "Bitte füllen Sie die markierten Pflichtfelder aus.";
         status.className = "form-status error";
-        if (result.firstInvalid) result.firstInvalid.focus();
+        firstInvalid.focus();
         return;
       }
-      var subject = "Anfrage über die Website: " + topicField.value.trim();
+      var subject = "Anfrage über die Website";
       var lines = [
         "Name: " + nameField.value.trim(),
-        "E-Mail: " + emailField.value.trim()
+        "E-Mail: " + emailField.value.trim(),
+        "",
+        "Nachricht:",
+        messageField.value.trim()
       ];
-      if (phoneField.value.trim()) lines.push("Telefon: " + phoneField.value.trim());
-      lines.push("Anliegen: " + topicField.value.trim());
-      lines.push("Bevorzugte Form: " + checkedSetting());
-      lines.push("");
-      lines.push("Ihre Nachricht:");
-      lines.push(messageField.value.trim());
-      var mailto = "mailto:kontakt@kerstinschulz.de?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
       status.textContent = "Ihr Mailprogramm wird mit der vorbereiteten Nachricht geöffnet. Bitte prüfen Sie die Angaben dort und senden Sie die Nachricht ab.";
       status.className = "form-status success";
-      ["err-f-name", "err-f-email", "err-f-topic", "err-f-setting", "err-f-message", "err-f-privacy"].forEach(function (id) {
-        var el = document.getElementById(id);
-        if (el) el.hidden = true;
-      });
-      form.querySelectorAll(".invalid").forEach(function (f) {
-        f.classList.remove("invalid");
-        f.removeAttribute("aria-invalid");
-      });
-      window.location.href = mailto;
+      window.location.href = "mailto:kontakt@kerstinschulz.de?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
     });
 
     form.addEventListener("input", function (e) {
-      var t = e.target;
-      if (t === nameField) setError(nameField, "err-f-name", false);
-      else if (t === emailField) setError(emailField, "err-f-email", false);
-      else if (t === messageField) setError(messageField, "err-f-message", false);
-      else if (t && t.name === "setting") {
-        setError(null, "err-f-setting", false);
-        form.querySelectorAll('input[name="setting"]').forEach(function (r) {
-          r.classList.remove("invalid");
-          r.removeAttribute("aria-invalid");
-        });
-      }
+      clearError(e.target);
     });
     form.addEventListener("change", function (e) {
-      var t = e.target;
-      if (t === topicField) setError(topicField, "err-f-topic", false);
-      else if (t === privacyField) setError(privacyField, "err-f-privacy", false);
-      else if (t && t.name === "setting") {
-        setError(null, "err-f-setting", false);
-        form.querySelectorAll('input[name="setting"]').forEach(function (r) {
-          r.classList.remove("invalid");
-          r.removeAttribute("aria-invalid");
-        });
-      }
+      clearError(e.target);
     });
   }
 })();
