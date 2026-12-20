@@ -210,11 +210,12 @@ input.invalid,textarea.invalid{border:2px solid var(--mauve-dark)}
 .placeholder-box p{margin:0}
 
 /* Dezente Einblendung */
-.reveal{transform:translateY(14px);transition:transform .6s ease}
-.reveal.visible{transform:none}
+/* Einblenden nur mit JavaScript; ohne bleiben alle Inhalte an Ort und Stelle */
+.js .reveal{transform:translateY(14px);transition:transform .6s ease}
+.js .reveal.visible{transform:none}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .reveal{transform:none;transition:none}
+  .js .reveal{transform:none;transition:none}
   *,*::before,*::after{transition:none!important}
 }
 
