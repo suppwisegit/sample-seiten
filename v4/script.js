@@ -27,7 +27,7 @@
       }
     }
     function isOpen() { return nav.classList.contains("open"); }
-    btn.addEventListener("click", function () { setMenu(!isOpen(), false); });
+    btn.addEventListener("click", function () { setMenu(!isOpen(), true); });
     nav.addEventListener("click", function (e) {
       if (e.target.closest("a")) setMenu(false, false);
     });
