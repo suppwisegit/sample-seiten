@@ -293,3 +293,9 @@ input.invalid,textarea.invalid{border-color:var(--mauve-dark);outline:2px solid 
   *,*::before,*::after{transition:none}
   .js .reveal,.js .reveal.visible{opacity:1;transition:none}
 }
+
+/* Ab 760 px übernimmt der Kontakt-Knopf der Kopfzeile: kein Sticky-Button, kein Platz darunter */
+@media (min-width:760px){
+  .sticky-cta{display:none}
+  body,body.mit-sticky{padding-bottom:0}
+}
