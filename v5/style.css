@@ -90,7 +90,7 @@ main h2{margin-bottom:24px}
 .service-list,.audience-list,.step-list{list-style:none;margin:0;padding:0}
 .service-list,.audience-list{max-width:60ch;border-top:1px solid var(--greige)}
 .service-list li,.audience-list li{padding:18px 0;border-bottom:1px solid var(--greige)}
-.service-list strong,.audience-list strong,.step-list strong{font-family:var(--serif);font-weight:400;font-size:1.3rem;line-height:1.1;color:var(--ink);margin-right:.1em}
+.service-list h3,.audience-list strong,.step-list strong{font-family:var(--serif);font-weight:400;font-size:1.3rem;line-height:1.1;color:var(--ink);margin-right:.1em}
 .price-line{margin:20px 0 0;font-size:1.1rem}
 .therapy-note{margin:8px 0 0;font-size:.95rem;color:var(--mauve-dark)}
 .audience{margin-top:40px}
@@ -101,12 +101,12 @@ main h2{margin-bottom:24px}
 .step-list{max-width:calc(60ch + 3.25rem);border-top:1px solid var(--greige)}
 .step{display:grid;grid-template-columns:2.25rem minmax(0,1fr);gap:16px;align-items:start;padding:18px 0;border-bottom:1px solid var(--greige)}
 .step-list{counter-reset:step}
-.step::before{counter-increment:step;content:counter(step);font-family:var(--serif);font-size:2rem;line-height:.8;color:var(--mauve)}
+.step::before{counter-increment:step;content:counter(step);font-family:var(--serif);font-size:2rem;line-height:.8;color:var(--mauve-dark)}
 
 /* Ueber mich */
 .about-copy p{margin-bottom:12px}
 .about-copy h3{margin-top:24px;margin-bottom:4px}
-.qualifications{border-top:1px solid var(--greige)}
+.qualifications{border-top:1px solid var(--greige);max-width:60ch}
 .qualifications div{padding:12px 0;border-bottom:1px solid var(--greige)}
 .about-figure{margin:32px 0 0}
 .about-figure img{width:100%;aspect-ratio:16/9;object-fit:cover}
@@ -122,7 +122,7 @@ main h2{margin-bottom:24px}
 .contact-details a{color:var(--ink);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 .contact-details a:hover{color:var(--mauve-sand);text-decoration:underline}
 .form-column{margin-top:32px}
-.contact-form{background:var(--white);border:1px solid var(--greige);padding:20px;box-shadow:0 20px 44px rgba(69,68,64,.10)}
+.contact-form{background:var(--white);border:1px solid var(--greige);padding:20px;box-shadow:0 20px 44px rgba(69,68,64,.10);max-width:58ch}
 .form-hint{display:block;font-size:.92rem;margin-bottom:16px}
 .req{color:var(--mauve-dark);font-weight:600}
 .field{margin-bottom:14px}
@@ -133,6 +133,8 @@ textarea{resize:vertical;min-height:124px}
 .field label.checkbox-line{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:.95rem;line-height:1.5;margin-bottom:0;cursor:pointer}
 .checkbox-line input{flex:none;width:24px;height:24px;margin:2px 0 0;accent-color:var(--ink)}
 .checkbox-line a{color:var(--mauve-dark);font-weight:600}
+/* Inline-Links: 44 px hohe Tippfläche ohne Einfluss auf den Zeilenabstand */
+.checkbox-line a,.crisis-note a,.subpage-card a:not(.back-link){display:inline-block;padding:13px 0;margin:-13px 0}
 .btn-form{width:100%;margin-top:2px;min-height:48px;padding:12px 20px;font-size:.95rem}
 .form-status{display:block;min-height:1.5em;margin:8px 0 0;font-weight:600}
 .form-status.success,.form-status.error{color:var(--mauve-dark)}

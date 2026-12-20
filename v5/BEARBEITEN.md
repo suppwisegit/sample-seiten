@@ -37,12 +37,12 @@ Die Liste `leistungen` umschließt auch die fünf einzelnen Zeilen. Für eine Ze
 Jede Listenzeile hat die gleiche Form:
 
 ```html
-<li><strong>Mediation.</strong> <span>Wenn ein Konflikt festgefahren ist und ein Gespräch allein nicht mehr hilft.</span></li>
+<li><h3>Mediation.</h3><span>Wenn ein Konflikt festgefahren ist und ein Gespräch allein nicht mehr hilft.</span></li>
 ```
 
-Der fette Teil ist der Titel, der Satz dahinter steht im `<span>`. Behalten Sie `<li>`, `<strong>` und `<span>` bei. Der Satz in einer Leistung hat höchstens 15 Wörter.
+Der Titel steht in `<h3>`, der Satz dahinter im `<span>`. Behalten Sie `<li>`, `<h3>` und `<span>` bei. Der Satz in einer Leistung hat höchstens 15 Wörter.
 
-Beim Ablauf steht vor dem Satz noch die Ziffer in einem `<span class="step-num">`. Ändern Sie nur den Text, nicht die Ziffer.
+Beim Ablauf stehen die Ziffern vor den Schritten. Sie zählt die Seite automatisch, Sie ändern nur den Text.
 
 ## 2. Platzhalter ausfüllen
 
