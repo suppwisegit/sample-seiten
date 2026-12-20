@@ -5,10 +5,10 @@
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  // Mobile Navigation: Overlay unter 960px
+  // Mobile Navigation: Overlay unter 760px, ab 760px stehen Navigation und Kontakt-Knopf in der Kopfzeile
   var btn = document.querySelector(".menu-btn");
   var nav = document.getElementById("main-nav");
-  var desktopMq = window.matchMedia("(min-width: 960px)");
+  var desktopMq = window.matchMedia("(min-width: 760px)");
 
   function focusableInNav() {
     return nav ? nav.querySelectorAll("a[href], button, [tabindex]:not([tabindex='-1'])") : [];
