@@ -25,10 +25,12 @@ Impressum-Seiten zu ergänzen.
 | v5 | `assets/hero-fenster.jpg` | `v2/assets/hero-fenster.jpg` | aus Runde 1 übernommen, Quelle von Paul zu bestätigen | zu bestätigen |
 | v5 | `assets/portrait.jpg` | `v3/assets/portrait.jpg` | aus Runde 1 übernommen, Quelle von Paul zu bestätigen | zu bestätigen |
 | v5 | `assets/praxis.jpg` | `v1/assets/praxis.jpg` | aus Runde 1 übernommen, Quelle von Paul zu bestätigen | zu bestätigen |
+| v5 | `assets/raum.jpg` | `v1/assets/raum.jpg` | aus Runde 1 übernommen, Quelle von Paul zu bestätigen | zu bestätigen |
 | v5 | `assets/waldlicht.jpg` | `v2/assets/waldlicht.jpg` | aus Runde 1 übernommen, Quelle von Paul zu bestätigen | zu bestätigen |
 | v5 | `assets/gespraech.jpg` | `v3/assets/gespraech.jpg` | aus Runde 1 übernommen, Quelle von Paul zu bestätigen | zu bestätigen |
 | v5 | `assets/notizen.jpg` | `v3/assets/notizen.jpg` | aus Runde 1 übernommen, Quelle von Paul zu bestätigen | zu bestätigen |
 | v6 | `assets/portrait.jpg` | `v2/assets/portrait-kerstin.jpg` | aus Runde 1 übernommen, Quelle von Paul zu bestätigen | zu bestätigen |
+| v6 | `assets/praxisraum.jpg` | `v1/assets/raum.jpg` | aus Runde 1 übernommen, Quelle von Paul zu bestätigen | zu bestätigen |
 | v6 | `assets/raum.jpg` | `v3/assets/raum.jpg` | aus Runde 1 übernommen, Quelle von Paul zu bestätigen | zu bestätigen |
 | v6 | `assets/notizen.jpg` | `v3/assets/notizen.jpg` | aus Runde 1 übernommen, Quelle von Paul zu bestätigen | zu bestätigen |
 

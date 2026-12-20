@@ -8,16 +8,16 @@ Bitte in einem Rutsch liefern:
 
 | Nr. | Benötigte Angabe | Platzhalter im Text | Wo (je Variante v4, v5, v6) |
 |---|---|---|---|
-| P1 | Berufsbezeichnung und Abschluss | `[Berufsbezeichnung und Abschluss eintragen]` | `index.html`, Abschnitt Über mich, Qualifikationsliste |
-| P2 | Ausbildung oder Qualifikation mit Jahr | `[Ausbildung oder Qualifikation, Jahr eintragen]` | `index.html`, Abschnitt Über mich, Qualifikationsliste |
-| P3 | Weiterbildung oder Tätigkeit mit Jahr | `[Weiterbildung oder Tätigkeit, Jahr eintragen]` | `index.html`, Abschnitt Über mich, Qualifikationsliste |
-| P4 | Preis pro Sitzung | `[Preis pro Sitzung eintragen]` | `index.html`, Leistungen (Preisblock unter der Liste) und FAQ (Frage: Was kostet eine Sitzung?) |
-| P5 | Dauer einer Sitzung in Minuten | `[Dauer einer Sitzung in Minuten eintragen]` | `index.html`, Leistungen (Preisblock), Ablauf (Schritt 4: Arbeit und Abschluss) und FAQ (Frage: Was kostet eine Sitzung?) |
-| P6 | Dauer des Kennenlerngesprächs in Minuten | `[Dauer des Kennenlerngesprächs in Minuten eintragen]` | `index.html`, Ablauf (Schritt 2: Kennenlernen) |
-| P7 | Preis für das Kennenlerngespräch (ob kostenfrei oder welcher Preis, ist von Kerstin Schulz zu bestätigen; solange keine Bestätigung vorliegt, steht nur „unverbindlich" auf der Seite) | `[Preis für das Kennenlerngespräch eintragen]` | `index.html`, Ablauf (Schritt 2: Kennenlernen) |
-| P8 | Hinweis zur Kostenerstattung | `[Hinweis zur Kostenerstattung eintragen]` | `index.html`, Leistungen (Preisblock) und FAQ (Frage: Was kostet eine Sitzung?) |
-| P9 | Genaue Praxisadresse in Neuenhagen bei Berlin | `[genaue Praxisadresse eintragen]` | `index.html` Kontakt (Kontaktdaten: Praxis), `impressum.html` (Angaben zum Anbieter), `datenschutz.html` (Verantwortliche Stelle) |
-| P10 | Datum der Datenschutzerklärung | `[Datum nachtragen]` | `datenschutz.html` (Abschnitt Änderungen, Stand) |
+| P1 | Berufsbezeichnung und Abschluss | `[Beruf und Abschluss]` | `index.html`, Abschnitt Über mich, Qualifikationsliste; `impressum.html` |
+| P2 | Ausbildung oder Qualifikation mit Jahr | `[Ausbildung, Jahr]` | `index.html`, Abschnitt Über mich, Qualifikationsliste |
+| P3 | Weiterbildung oder Tätigkeit mit Jahr | `[Weiterbildung, Jahr]` | `index.html`, Abschnitt Über mich, Qualifikationsliste |
+| P4 | Preis pro Sitzung | `[Preis pro Sitzung]` | `index.html`, Leistungen (Preisblock unter der Liste) und FAQ (Frage: Was kostet eine Sitzung?) |
+| P5 | Dauer einer Sitzung in Minuten | `[Dauer]` | `index.html`, Leistungen (Preisblock), Ablauf (Schritt 4: Arbeit und Abschluss) und FAQ (Frage: Was kostet eine Sitzung?) |
+| P6 | Dauer des Kennenlerngesprächs in Minuten | `[Dauer]` | `index.html`, Ablauf (Schritt 2: Kennenlernen) |
+| P7 | Preis für das Kennenlerngespräch (ob kostenfrei oder welcher Preis, ist von Kerstin Schulz zu bestätigen; solange keine Bestätigung vorliegt, steht nur „unverbindlich" auf der Seite) | `[Preis]` | `index.html`, Ablauf (Schritt 2: Kennenlernen) |
+| P8 | Hinweis zur Kostenerstattung | `[Hinweis zur Kostenerstattung]` | `index.html`, Leistungen (Preisblock) und FAQ (Frage: Was kostet eine Sitzung?) |
+| P9 | Genaue Praxisadresse in Neuenhagen bei Berlin | `[Praxisadresse]` | `index.html` Kontakt (Kontaktdaten: Praxis), `impressum.html` (Angaben zum Anbieter), `datenschutz.html` (Verantwortliche Stelle) |
+| P10 | Datum der Datenschutzerklärung | `[Datum]` | `datenschutz.html` (Abschnitt Änderungen, Stand) |
 
 Weitere Punkte vor dem Livegang:
 

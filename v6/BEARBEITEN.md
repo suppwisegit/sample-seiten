@@ -17,7 +17,7 @@ Platzhalter stehen in eckigen Klammern, zum Beispiel `[Preis pro Sitzung]`. Erse
 
 1. Legen Sie das neue Bild in `assets/` ab.
 2. Geben Sie ihm denselben Dateinamen wie das alte Bild, zum Beispiel `portrait.jpg`.
-3. Halten Sie dieselbe Proportion ein: `portrait.jpg` ist quadratisch, `raum.jpg` ist breiter als hoch, `notizen.jpg` hat eine Proportion von etwa 4 zu 3.
+3. Halten Sie dieselbe Proportion ein: `portrait.jpg` ist quadratisch, `raum.jpg` ist breiter als hoch, `praxisraum.jpg` hat 3 zu 2, `notizen.jpg` hat eine Proportion von etwa 4 zu 3.
 4. Überschreiben Sie die alte Datei. Die Website verweist bereits auf den Namen.
 
 ## Nicht anfassen

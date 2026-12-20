@@ -34,7 +34,7 @@ Achten Sie darauf, Überschriften (sie stehen zwischen `<h2>` und `</h2>` bzw.
 ## Platzhalter ausfüllen
 
 Die Seite enthält Stellen in eckigen Klammern, zum Beispiel
-`[Preis pro Sitzung eintragen]` oder `[genaue Praxisadresse eintragen]`.
+`[Preis pro Sitzung]` oder `[Praxisadresse]`.
 Ersetzen Sie diese Texte durch die echten Angaben. Suchen Sie mit der
 Suchfunktion des Editors nach `[` und arbeiten Sie alle Stellen ab.
 
