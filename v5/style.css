@@ -123,7 +123,7 @@ p{margin:0 0 1em}
 /* Ueber mich */
 .about-grid{display:grid;gap:40px;align-items:start}
 .about-figure{margin:0}
-.about-figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 18%}
+.about-figure img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center}
 .about-copy{max-width:38rem}
 .about-copy p{max-width:38rem}
 .qualification-list{list-style:none;padding:0;margin:28px 0 0;border-top:1px solid var(--greige)}
