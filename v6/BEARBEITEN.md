@@ -11,7 +11,7 @@ Diese Website besteht aus festen Dateien. Sie brauchen kein Programm und keinen 
 
 ## Platzhalter ausfüllen
 
-Platzhalter stehen in eckigen Klammern, zum Beispiel `[Preis pro Sitzung eintragen]`. Ersetzen Sie jede eckige Klammer durch die echte Angabe. Prüfen Sie danach auch Impressum und Datenschutz.
+Platzhalter stehen in eckigen Klammern, zum Beispiel `[Preis pro Sitzung]`. Ersetzen Sie jede eckige Klammer durch die echte Angabe. Prüfen Sie danach auch Impressum und Datenschutz.
 
 ## Bild tauschen
 

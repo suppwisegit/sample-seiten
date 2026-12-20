@@ -97,19 +97,19 @@ p{margin:0 0 1em;max-width:68ch}
 /* Leistungen: redaktionelle Liste mit Details, auch am Desktop ausklappbar */
 .offer-list{border-top:2px solid var(--ink)}
 .offer-item{border-bottom:1px solid var(--greige)}
-.offer-summary{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:start;padding:20px 4px;cursor:pointer;list-style:none;min-height:48px}
+.offer-summary{display:grid;grid-template-columns:1fr auto;grid-template-areas:"num state" "body body";gap:8px 16px;align-items:start;padding:20px 4px;cursor:pointer;list-style:none;min-height:48px}
 .offer-summary::-webkit-details-marker{display:none}
 .offer-summary:hover{background:var(--white)}
-.offer-num{font-family:var(--serif);font-size:1.9rem;line-height:1;color:var(--taupe);padding-top:2px}
-.offer-summary-body{display:grid;gap:4px;min-width:0}
+.offer-num{grid-area:num;font-family:var(--serif);font-size:1.15rem;line-height:1;color:var(--taupe);padding-top:2px}
+.offer-summary-body{grid-area:body;display:grid;gap:4px;min-width:0}
 .offer-title{font-family:var(--serif);font-size:clamp(1.3rem,3vw,1.65rem);line-height:1.25;color:var(--ink)}
 .offer-teaser{font-size:.98rem;line-height:1.55;max-width:68ch}
-.offer-state{font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mauve-dark);border:1px solid var(--greige);padding:7px 10px;white-space:nowrap;margin-top:4px;position:relative}
+.offer-state{grid-area:state;font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mauve-dark);border:1px solid var(--greige);padding:7px 10px;white-space:nowrap;position:relative}
 .offer-state::after{content:"+";display:inline-block;font-size:1rem;margin-left:6px;letter-spacing:0;transition:transform .2s}
 details.offer-item[open] .offer-state::after{transform:rotate(45deg)}
 .faq-list details[open] summary::after{transform:rotate(45deg)}
 details.offer-item[open] .offer-num{color:var(--mauve)}
-.offer-detail{padding:2px 4px 24px 52px;max-width:46rem}
+.offer-detail{padding:2px 4px 24px;max-width:46rem}
 .offer-detail p{margin:0 0 12px}
 .price-block{margin-top:30px;background:var(--white);border:1px solid var(--greige);border-top:3px solid var(--mauve);padding:24px}
 .price-block h3{margin-bottom:10px}
@@ -242,6 +242,10 @@ input.invalid,select.invalid,textarea.invalid{border-color:var(--mauve-dark);out
   .contact-form{padding:32px}
   .audience-grid{grid-template-columns:1fr 1fr}
   .footer-grid{grid-template-columns:1fr 1fr}
+  .offer-summary{grid-template-columns:auto 1fr auto;grid-template-areas:none;gap:16px}
+  .offer-num,.offer-summary-body,.offer-state{grid-area:auto}
+  .offer-num{font-size:1.9rem}
+  .offer-state{margin-top:4px}
   .offer-detail{padding-left:64px}
 }
 
