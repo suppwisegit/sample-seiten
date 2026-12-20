@@ -1,13 +1,16 @@
-/* v4 Ruhige Praesenz, Kuerzung (20.12.2026)
+/* v4 Ruhige Praesenz, visuelle Fassung (20.12.2026)
    Palette (verbindlich):
    Off-White #F7F5F1, Sandbeige #E9DFD1, Greige #D5CEC3, Taupe #A9A197,
    Warmes Anthrazit #454440, Dusty Mauve #A58B90, Weiss #FFFFFF.
    Abgeleitete Toene (nur diese zusaetzlich):
-   Mauve dunkel #7A5F66 (kleine Mauve-Texte, Links, Kursiv, Ziffern, Fokus, Fehler auf Off-White/Weiss),
-   Mauve dunkel auf Sand #6E5560 (nur Mauve-Text auf Sandbeige).
-   rgba() nur als Abstufung von #454440 bzw. #A58B90.
-   Mauve original nur fuer Deko (Trennpunkte in der Fusszeile), Taupe in dieser Fassung ungenutzt, beide nie fuer Text.
-   Schatten nur am Formular. Keine Karten, keine Verbindungslinien, keine Deko-Ziffern in der Leistungsliste.
+   Mauve dunkel #7A5F66 (Kursivwort der H1, Textlinks, Fokus, Fehler, Icons auf Off-White),
+   Mauve dunkel auf Sand #6E5560 (Mauve-Text auf Sandbeige: Labels und Links im Kontakt, Fokusring dort).
+   rgba() nur als Abstufung von #454440 (feiner Schatten am Formular) und von #A58B90
+   (Feinlinien auf Anthrazit). Mauve in Reinform nur fuer grosse Ziffern (aria-hidden) und Linien,
+   Taupe nur fuer Linien; beide nie fuer Text und nicht fuer Icons.
+   Flaechenplan: Hero Off-White, Leistungen Sandbeige, Fuer wen Greige, Bild-Trenner,
+   Ablauf Anthrazit, Ueber mich Off-White, Kontakt Sandbeige, Fusszeile Anthrazit.
+   Schatten nur am Formular. Hover nur als Farbwechsel.
 */
 :root{
   --paper:#F7F5F1;
@@ -19,6 +22,7 @@
   --mauve-dark:#7A5F66;
   --mauve-on-sand:#6E5560;
   --white:#FFFFFF;
+  --line-dark:rgba(165,139,144,.45);
   --max:1180px;
   --radius:14px;
   --serif:"EB Garamond",Georgia,"Times New Roman",serif;
@@ -31,15 +35,22 @@ img{max-width:100%;height:auto;display:block}
 a{color:var(--mauve-dark)}
 ::selection{background:var(--sand);color:var(--ink)}
 :focus-visible{outline:3px solid var(--mauve-dark);outline-offset:2px;border-radius:4px}
+.site-footer :focus-visible,.card-contact :focus-visible{outline-color:var(--sand)}
+.section-contact :focus-visible{outline-color:var(--mauve-on-sand)}
 .wrap{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
 .skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
 .skip-link:focus{position:fixed;left:16px;top:16px;width:auto;height:auto;padding:12px 18px;background:var(--ink);color:var(--white);z-index:300;border-radius:8px}
 body.nav-open{overflow:hidden}
-h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.14;margin:0;color:var(--ink)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.14;margin:0;color:var(--ink);overflow-wrap:break-word}
 h1{font-size:clamp(2.35rem,9vw,4rem);letter-spacing:-.01em;text-wrap:balance}
-h2{font-size:clamp(1.9rem,6vw,2.9rem);text-wrap:balance}
+h2{font-size:clamp(1.85rem,7.5vw,2.25rem);text-wrap:balance}
 h1 em{font-style:italic;color:var(--mauve-dark)}
+/* Titel in engen Spalten (Karten, Schritte, Fuer wen): lange Komposita wie "Kommunikationstraining" bleiben in der Spalte,
+   Umbrechen und Trennen mit Bindestrich erst, wenn ein Wort nicht mehr passt (Sprache der Seite: de) */
+h3{overflow-wrap:break-word;hyphens:auto}
 p{margin:0 0 1em;max-width:60ch}
+/* Strich-Icons: Inline-SVG, 24er Raster, stroke 1.5, aria-hidden */
+.icon{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;background:var(--ink);color:var(--white);text-decoration:none;font-weight:600;font-size:.98rem;padding:13px 26px;border-radius:999px;border:1px solid var(--ink);cursor:pointer;font-family:var(--sans)}
 .btn:hover{background:var(--mauve-dark);border-color:var(--mauve-dark)}
 .text-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--mauve-dark);padding-bottom:2px}
@@ -57,60 +68,93 @@ p{margin:0 0 1em;max-width:60ch}
 .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
 .menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-/* Mobile Navigation: Overlay unter 960px (Basis) */
+/* Mobile Navigation: Overlay unter 760px (dieselben vier Ziele wie die Kopfzeile ab 760px) */
 .main-nav{position:fixed;inset:0;z-index:2;background:var(--paper);display:flex;flex-direction:column;justify-content:center;padding:104px 24px 40px;gap:2px;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .2s}
 .main-nav.open{visibility:visible;opacity:1;pointer-events:auto}
 .main-nav a{display:inline-flex;align-items:center;min-height:52px;font-family:var(--serif);font-size:1.65rem;color:var(--ink);text-decoration:none;padding:8px 4px;border-bottom:1px solid var(--greige)}
 .main-nav a:hover{color:var(--mauve-dark)}
+.main-nav .btn{align-self:flex-start;margin-top:28px;color:var(--white);border-bottom:1px solid var(--ink);font-family:var(--sans);font-size:1rem;min-height:52px;padding:12px 28px}
+.main-nav .btn:hover{color:var(--white)}
 
-/* Hero */
-.hero{padding:40px 0 48px}
+/* Hero: Off-White, Fakten-Zeile mit drei Strich-Icons, Portrait auf Sandbeige-Flaeche */
+.hero{padding:40px 0 56px;background:var(--paper)}
 .hero-lead{font-size:clamp(1.0625rem,2.5vw,1.25rem);margin:20px 0 28px}
 .hero-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.hero-meta{margin:32px 0 0;padding-top:20px;border-top:1px solid var(--greige);font-size:.95rem}
-.hero-figure{margin:32px 0 0}
-.hero-figure img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 20%;border-radius:var(--radius)}
+.facts{list-style:none;margin:36px 0 0;padding:20px 0 0;border-top:1px solid var(--greige);display:flex;flex-wrap:wrap;gap:8px 28px}
+.facts li{display:inline-flex;align-items:center;gap:10px}
+.facts .icon{color:var(--mauve-dark)}
+.hero-figure{margin:32px 0 0;background:var(--sand);padding:12px;border-radius:20px}
+.hero-figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 20%;border-radius:var(--radius)}
 
-/* Abschnitte: Abstand zwischen zwei Sektionen mobil 112 px (56 + 56), ab 640 px 128 px, ab 960 px 176 px (88 + 88) */
-.section{padding:56px 0}
-.section-flow{background:var(--white);border-block:1px solid var(--greige)}
-.section h2{margin-bottom:24px}
+/* Abschnitte und Flaechen */
+.section{padding:72px 0;background:var(--paper)}
+.section-services,.section-contact{background:var(--sand)}
+.section-audience{background:var(--greige)}
+.section-flow{background:var(--ink);color:var(--sand)}
+.section-head{margin-bottom:36px}
+.section-head h2{margin-bottom:12px}
+.section-intro{font-size:clamp(1.0625rem,2.5vw,1.25rem);margin:0;max-width:58ch}
 
-/* Zeilen mit Feinlinien (Leistungen, Fuer wen, Ablauf): Titel und ein Satz in einem Absatz */
-.rule-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--greige);max-width:60ch}
-.rule-list li{padding:22px 0;border-bottom:1px solid var(--greige)}
-.rule-list h3{display:inline;font-size:1.4rem;line-height:1.25}
-/* Ablauf: schlichte Ziffern ueber CSS-Zaehler, keine Verbindungslinien */
-.flow-steps{counter-reset:step}
-.flow-steps li{position:relative;padding-left:52px}
-.flow-steps li::before{content:counter(step);counter-increment:step;position:absolute;left:0;top:22px;font-family:var(--serif);font-size:1.75rem;line-height:28px;color:var(--mauve-dark)}
+/* Leistungen: Karten-Raster (mobil eine Spalte, ab 760px zwei), weisse Karten mit Feinlinie, ohne Schatten */
+.card-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.card{background:var(--white);border:1px solid var(--greige);border-radius:var(--radius);padding:26px 22px;min-width:0}
+.card-num{display:block;font-family:var(--serif);font-weight:500;font-size:1.75rem;line-height:1;color:var(--mauve);margin-bottom:14px;transition:color .2s}
+.card:hover .card-num{color:var(--mauve-dark)}
+.card .icon{color:var(--sand);margin-bottom:18px}
+.card h3{font-size:1.45rem;line-height:1.2;margin-bottom:8px}
+.card p{margin:0;max-width:none}
+.card-contact{background:var(--ink);border-color:var(--ink);color:var(--sand)}
+.card-contact h3{color:var(--paper)}
+.card-link{display:inline-flex;align-items:center;min-height:44px;color:var(--sand);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.card-link:hover{color:var(--white)}
 
-/* Preiszeile und Hinweis */
-.price-block{margin-top:40px;max-width:60ch}
-.price-line{font-family:var(--serif);font-size:clamp(1.35rem,4vw,1.7rem);line-height:1.3;margin:0 0 10px}
-.price-note{font-size:.95rem;margin:0}
-/* Fuer wen: direkt unter den Leistungen, kleine Ueberschrift, zwei Zeilen mit Feinlinien */
-.audience{margin-top:48px}
-.audience > h3{font-size:1.35rem;margin-bottom:12px}
+/* Preiszeile und Hinweis in einer Zeile */
+.price-block{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 32px;margin-top:40px;padding-top:24px;border-top:1px solid var(--taupe)}
+.price-line{font-family:var(--serif);font-size:clamp(1.35rem,4vw,1.7rem);line-height:1.3;margin:0;max-width:none}
+.price-note{margin:0;max-width:none}
+
+/* Fuer wen: zwei Bloecke mit Bild oben, Titel und einem Satz */
+.section-audience h2{margin-bottom:36px}
+.audience-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+.audience{min-width:0}
+.audience-figure{margin:0}
+.audience-figure img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--radius)}
+.audience h3{font-size:1.5rem;margin:20px 0 8px}
+.audience p{margin:0;max-width:48ch}
+
+/* Bild-Trenner: volle Breite, mobil 60 vh, ab 760px 70 vh */
+.divider{margin:0;height:60vh}
+.divider img{width:100%;height:100%;object-fit:cover}
+
+/* Ablauf: Anthrazit, grosse Serif-Ziffern (CSS-Zaehler, Mauve, nur Deko), Feinlinien */
+.section-flow h2{color:var(--paper)}
+.flow-steps{counter-reset:step;list-style:none;margin:0;padding:0;max-width:none}
+.flow-steps li{padding:28px 0;min-width:0}
+.flow-steps li:first-child{padding-top:0}
+.flow-steps li:last-child{padding-bottom:0}
+.flow-steps li + li{border-top:1px solid var(--line-dark)}
+.flow-steps li::before{content:counter(step);counter-increment:step;display:block;font-family:var(--serif);font-weight:500;font-size:3rem;line-height:1;color:var(--mauve);margin-bottom:14px}
+.flow-steps h3{color:var(--paper);font-size:1.5rem;margin-bottom:8px}
+.flow-steps p{margin:0;max-width:44ch}
 
 /* Ueber mich */
-.about-figure{margin:0 0 28px}
+.about-figure{margin:0 0 32px;background:var(--sand);padding:12px;border-radius:20px}
 .about-figure img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--radius)}
 .about-copy h2{margin-bottom:20px}
 .about-copy p{margin-bottom:14px}
-.h3-small{font-size:1.35rem;margin:32px 0 8px}
-.credential-list{max-width:60ch}
-.credential-list div{padding:12px 0;border-top:1px solid var(--greige)}
-.credential-list div:last-child{border-bottom:1px solid var(--greige)}
+.h3-small{font-size:1.4rem;margin:32px 0 12px}
+.credential-list{list-style:none;margin:0;padding:0;max-width:60ch}
+.credential-list li{padding:12px 0;border-top:1px solid var(--greige)}
+.credential-list li:last-child{border-bottom:1px solid var(--greige)}
 
 /* Kontakt */
-/* Kontaktdaten: drei Zeilen in der Form "E-Mail: kontakt@kerstinschulz.de" */
-.contact-copy p{margin-bottom:20px}
+/* Kontaktdaten: vier Zeilen (E-Mail, Telefon, Praxis, Zeiten) mit Feinlinien; Mauve-Text auf Sand in #6E5560 */
 .contact-details{margin:0;max-width:60ch}
-.contact-detail{padding:4px 0;border-top:1px solid var(--greige);margin:0}
-.contact-detail:last-child{border-bottom:1px solid var(--greige)}
-.contact-detail dt,.contact-detail dd{display:inline;margin:0;overflow-wrap:anywhere}
-.contact-detail dt{font-weight:600;color:var(--mauve-dark)}
+.contact-detail{display:grid;grid-template-columns:minmax(84px,auto) minmax(0,1fr);align-items:baseline;gap:2px 24px;padding:14px 0;border-top:1px solid var(--taupe)}
+.contact-detail:last-child{border-bottom:1px solid var(--taupe)}
+.contact-detail dt,.contact-detail dd{margin:0;min-width:0}
+.contact-detail dt{font-weight:600;color:var(--mauve-on-sand)}
+.contact-detail dd{overflow-wrap:anywhere}
 .contact-detail a{color:var(--ink);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 .contact-detail a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 .contact-panel{margin-top:40px;min-width:0}
@@ -137,22 +181,25 @@ textarea{resize:vertical;min-height:120px}
 .form-status{display:block;min-height:1.5em;margin:16px 0 0;font-weight:600}
 .form-status.success{color:var(--mauve-dark)}
 .form-status.error{color:var(--mauve-dark)}
-.form-note{font-size:.95rem;margin:16px 0 0}
-.crisis-note{font-size:.95rem;margin:12px 0 0;padding-top:14px;border-top:1px solid var(--greige)}
-.crisis-note a{display:inline;padding:13px 0;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.form-note{margin:16px 0 0}
+.crisis-note{font-size:.95rem;margin:12px 0 0;padding-top:14px;border-top:1px solid var(--taupe)}
+.crisis-note a{color:var(--mauve-on-sand);display:inline;padding:13px 0;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .crisis-note a:hover{color:var(--ink)}
 
 /* Sticky CTA nur unter 761px */
 .sticky-cta{display:none}
 
-/* Fusszeile: drei Zeilen mit Inline-Links, kein Beschreibungstext */
-.site-footer{background:var(--ink);color:var(--sand);padding:32px 0 24px;font-size:.95rem}
-.footer-row{margin:0 0 6px}
+/* Fusszeile: Anthrazit, drei Spalten ab 760px mit kleinen Ueberschriften, kein Beschreibungstext */
+.site-footer{background:var(--ink);color:var(--sand);padding:56px 0 28px}
+.footer-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.footer-col{min-width:0}
+.footer-title{font-family:var(--sans);font-size:.85rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--paper);margin:0 0 8px}
+.footer-col ul{list-style:none;margin:0;padding:0}
 .site-footer a{color:var(--sand);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 .site-footer a:hover{color:var(--white);text-decoration:underline;text-underline-offset:4px}
-.footer-links{display:block}
+.footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;margin:36px 0 0;padding-top:20px;border-top:1px solid var(--line-dark);color:var(--greige)}
+.footer-bottom p{margin:0;max-width:none}
 .nowrap{white-space:nowrap}
-.footer-row:last-child{margin-bottom:0}
 
 /* Unterseiten */
 .subpage{padding:48px 0 72px}
@@ -178,28 +225,53 @@ textarea{resize:vertical;min-height:120px}
 
 /* Tablet ab 640px */
 @media (min-width:640px){
-  .section{padding:64px 0}
-  .hero{padding:56px 0 72px}
-  .hero-figure img{max-width:480px}
   .form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
   .contact-form{padding:34px 30px}
 }
 
+/* Ab 760px: Navigation und Kontakt-Knopf in der Kopfzeile, Karten in zwei Spalten, Ablauf in drei Spalten, Fusszeile dreispaltig */
+@media (min-width:760px){
+  .menu-btn{display:none}
+  .main-nav{position:static;visibility:visible;opacity:1;pointer-events:auto;flex-direction:row;align-items:center;gap:2px;padding:0;background:transparent}
+  .main-nav a{font-family:var(--sans);font-size:.98rem;font-weight:500;min-height:44px;padding:8px 12px;border-bottom:0}
+  .main-nav .btn{align-self:auto;margin:0 0 0 14px;color:var(--white);min-height:44px;padding:9px 20px;font-size:.95rem;border-bottom:1px solid var(--ink)}
+  h2{font-size:2.5rem}
+  .section{padding:96px 0}
+  .hero{padding:56px 0 80px}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .hero-figure{margin:0;padding:16px}
+  .hero-figure img{aspect-ratio:auto;height:480px}
+  .card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  .card{padding:30px}
+  .card p{font-size:1rem}
+  .price-note,.site-footer{font-size:1rem}
+  .audience-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+  .divider{height:70vh}
+  .flow-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .flow-steps li{padding:0 28px}
+  .flow-steps li:first-child{padding-left:0}
+  .flow-steps li:last-child{padding-right:0}
+  .flow-steps li + li{border-top:0;border-left:1px solid var(--line-dark)}
+  .flow-steps li::before{font-size:3.5rem}
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+  .about-figure{margin:0}
+  .about-figure img{aspect-ratio:4/3}
+  .footer-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+  .subpage-card h2{font-size:2rem}
+}
+
 /* Desktop ab 960px */
 @media (min-width:960px){
-  .menu-btn{display:none}
-  .main-nav{position:static;visibility:visible;opacity:1;pointer-events:auto;flex-direction:row;align-items:center;gap:6px;padding:0;background:transparent}
-  .main-nav a{font-family:var(--sans);font-size:.95rem;font-weight:500;min-height:44px;padding:8px 12px;border-bottom:0}
-  .hero{padding:72px 0 88px}
-  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:60px;align-items:center}
-  .hero-figure{margin:0}
-  .hero-figure img{aspect-ratio:auto;height:560px;max-width:none}
-  .section{padding:88px 0}
-  .section-grid{display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,2.2fr);gap:48px 80px;align-items:start}
-  .section h2{margin-bottom:0}
-  .about-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:60px;align-items:start}
-  .about-figure{margin:0}
-  .contact-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:60px;align-items:start}
+  h2{font-size:2.9rem}
+  .hero{padding:80px 0 96px}
+  .hero-grid{gap:64px}
+  .hero-figure img{height:600px}
+  .section{padding:112px 0}
+  .section-head{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,2.2fr);gap:8px 64px;align-items:end;margin-bottom:48px}
+  .section-head h2{margin-bottom:0}
+  .audience-grid{gap:48px}
+  .about-grid{gap:64px}
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
   .contact-panel{margin-top:0}
 }
 

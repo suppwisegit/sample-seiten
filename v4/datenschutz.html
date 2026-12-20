@@ -7,7 +7,7 @@
 <meta name="description" content="Datenschutzerklärung von Kerstin Schulz, Mediation und Beratung in Neuenhagen bei Berlin.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23454440'/%3E%3Ctext x='16' y='23' font-family='Georgia' font-size='17' fill='%23F7F5F1' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 </head>
@@ -24,10 +24,9 @@
     </button>
     <nav class="main-nav" id="main-nav" aria-label="Hauptnavigation">
       <a href="index.html#leistungen">Leistungen</a>
-      <a href="index.html#fuer-wen">Für wen</a>
       <a href="index.html#ablauf">Ablauf</a>
       <a href="index.html#ueber-mich">Über mich</a>
-      <a href="index.html#kontakt">Kontakt</a>
+      <a class="btn" href="index.html#kontakt">Kontakt</a>
     </nav>
   </div>
 </header>
@@ -57,11 +56,36 @@
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <nav class="footer-row" aria-label="Fußzeile, Navigation">
-      <a href="index.html#leistungen">Leistungen</a>&nbsp;· <a href="index.html#fuer-wen">Für wen</a>&nbsp;· <a href="index.html#ablauf">Ablauf</a>&nbsp;· <a href="index.html#ueber-mich">Über mich</a>&nbsp;· <a href="index.html#kontakt">Kontakt</a>
-    </nav>
-    <p class="footer-row footer-links"><a href="mailto:kontakt@kerstinschulz.de">kontakt@kerstinschulz.de</a>&nbsp;· <a href="tel:+4930555012345">030 555 01 23 45</a>&nbsp;· Neuenhagen bei Berlin</p>
-    <p class="footer-row footer-links"><a href="impressum.html">Impressum</a>&nbsp;· <a href="datenschutz.html">Datenschutz</a>&nbsp;· <span class="nowrap">© <span id="year">2026</span> Kerstin Schulz</span></p>
+    <div class="footer-grid">
+      <nav class="footer-col" aria-labelledby="footer-nav-title">
+        <h2 class="footer-title" id="footer-nav-title">Navigation</h2>
+        <ul role="list">
+          <li><a href="index.html#leistungen">Leistungen</a></li>
+          <li><a href="index.html#ablauf">Ablauf</a></li>
+          <li><a href="index.html#ueber-mich">Über mich</a></li>
+          <li><a href="index.html#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h2 class="footer-title" id="footer-kontakt-title">Kontakt</h2>
+        <ul role="list" aria-labelledby="footer-kontakt-title">
+          <li><a href="mailto:kontakt@kerstinschulz.de">kontakt@kerstinschulz.de</a></li>
+          <li><a href="tel:+4930555012345">030 555 01 23 45</a></li>
+          <li>Neuenhagen bei Berlin</li>
+        </ul>
+      </div>
+      <nav class="footer-col" aria-labelledby="footer-recht-title">
+        <h2 class="footer-title" id="footer-recht-title">Rechtliches</h2>
+        <ul role="list">
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="datenschutz.html">Datenschutz</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p class="nowrap">© <span id="year">2026</span> Kerstin Schulz</p>
+      <p>Beratung ersetzt keine Psychotherapie.</p>
+    </div>
   </div>
 </footer>
 <script src="script.js" defer></script>

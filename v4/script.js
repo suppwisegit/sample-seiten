@@ -5,11 +5,11 @@
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  // Mobile-Menü (Overlay unter 960px)
+  // Mobile-Menü (Overlay unter 760px; ab 760px stehen Navigation und Kontakt-Knopf in der Kopfzeile)
   var btn = document.querySelector(".menu-btn");
   var nav = document.getElementById("main-nav");
   if (btn && nav) {
-    var desktopMq = window.matchMedia("(min-width: 960px)");
+    var desktopMq = window.matchMedia("(min-width: 760px)");
     function focusables() {
       return [btn].concat(Array.prototype.slice.call(nav.querySelectorAll("a[href]")));
     }
