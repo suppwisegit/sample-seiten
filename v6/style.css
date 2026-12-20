@@ -70,7 +70,7 @@ p{margin:0 0 1em;max-width:60ch}
 .hero-grid{display:grid;gap:28px}
 .lead{font-size:clamp(1.15rem,3.6vw,1.4rem);line-height:1.5;margin:16px 0 24px}
 .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
-.hero-meta{margin:24px 0 0;padding-top:14px;border-top:1px solid var(--greige);font-size:1rem;max-width:none}
+.hero-meta{margin:24px 0 0;padding-top:14px;border-top:1px solid var(--greige);font-size:1rem;max-width:60ch}
 .hero-figure{margin:0}
 .hero-figure img{width:100%;aspect-ratio:1/1;object-fit:cover;border:1px solid var(--greige)}
 
@@ -111,22 +111,25 @@ p{margin:0 0 1em;max-width:60ch}
 
 /* Kontakt */
 .contact-grid{display:grid;gap:28px}
-.contact-list{margin:24px 0 0;border-top:1px solid var(--ink);padding:0}
+.contact-list{margin:24px 0 0;border-top:1px solid var(--ink);padding:0;max-width:60ch}
 .contact-list div{display:grid;gap:2px;padding:11px 0;border-bottom:1px solid var(--line)}
 .contact-list dt{font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
 .contact-list dd{margin:0;overflow-wrap:anywhere}
 .contact-list a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:11px 0;margin:-11px 0}
 .contact-list a:hover{text-decoration-thickness:2px}
-.contact-form{background:var(--white);border:1px solid var(--greige);padding:24px 22px;box-shadow:0 16px 40px rgba(69,68,64,.12)}
+.contact-form{background:var(--white);border:1px solid var(--greige);padding:24px 22px;box-shadow:0 16px 40px rgba(69,68,64,.12);max-width:58ch}
 .form-sub{display:block;font-size:1rem;margin-bottom:20px}
 .field{margin-bottom:16px}
 .field label{display:block;font-weight:600;font-size:1rem;margin-bottom:8px}
 input[type=text],input[type=email],textarea{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--paper);border:1px solid var(--ink);padding:12px 14px;min-height:48px;border-radius:0}
 textarea{resize:vertical;min-height:120px}
 input:focus,textarea:focus{outline:3px solid var(--mauve-dark);outline-offset:1px;border-color:var(--mauve-dark);background:var(--white)}
-.checkbox-line{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.checkbox-line{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-weight:400}
 .checkbox-line input{flex:none;width:24px;height:24px;margin-top:2px;accent-color:var(--mauve-dark)}
 .checkbox-line a{color:var(--mauve-dark);font-weight:600}
+/* Inline-Links: 44 px hohe Tippfläche ohne Einfluss auf den Zeilenabstand */
+.checkbox-line a,.crisis-note a,.subpage-card a:not(.back-link){display:inline-block;padding:13px 0;margin:-13px 0}
+.crisis-note a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .field-error{display:block;color:var(--mauve-dark);font-size:1rem;font-weight:600;margin:8px 0 0;max-width:60ch}
 .field-error[hidden]{display:none}
 input.invalid,textarea.invalid{border-color:var(--mauve-dark);outline:2px solid var(--mauve-dark);outline-offset:0}
@@ -155,6 +158,8 @@ input.invalid,textarea.invalid{border-color:var(--mauve-dark);outline:2px solid 
   .wrap{width:calc(100% - 40px)}
   .sticky-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:100;background:var(--paper);border-top:1px solid var(--greige);padding:10px 20px calc(10px + env(safe-area-inset-bottom,0px))}
   .sticky-btn{width:100%}
+  .sticky-cta{transition:transform .3s ease}
+  .sticky-cta.hide{transform:translateY(115%)}
 }
 
 /* Unterseiten Impressum und Datenschutz */
@@ -182,7 +187,7 @@ input.invalid,textarea.invalid{border-color:var(--mauve-dark);outline:2px solid 
   .hero{padding:56px 0 72px}
   .hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
   .about-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
-  .contact-form{max-width:680px}
+  .contact-form{max-width:58ch}
   .audience{margin-top:72px}
   .contact-form{padding:28px 32px}
   .service-list li,.audience-list div{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:28px;padding:24px 0}

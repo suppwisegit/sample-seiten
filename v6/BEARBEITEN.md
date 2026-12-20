@@ -43,6 +43,6 @@ Das Formular fragt nur Name, E-Mail-Adresse und Nachricht ab und öffnet heute d
 ## Vor der Veröffentlichung prüfen
 
 - Alle eckigen Klammern ersetzt
-- Echte Telefonnummer statt der Demo-Nummer eingetragen
+- Echte Telefonnummer statt der Nummer aus dem Entwurf eingetragen
 - Echte Fotos statt Platzhalterbilder eingesetzt, Bildnachweise im Impressum ergänzt
 - Impressum und Datenschutz auf den echten Betrieb angepasst

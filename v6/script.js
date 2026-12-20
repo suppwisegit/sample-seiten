@@ -95,6 +95,18 @@
     window.addEventListener("load", revealInView);
   }
 
+  // Sticky-Button im Kontaktbereich ausblenden
+  var stickyCta = document.getElementById("sticky-cta");
+  var contactSection = document.getElementById("kontakt");
+  if (stickyCta && contactSection && "IntersectionObserver" in window) {
+    var ctaObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        stickyCta.classList.toggle("hide", entry.isIntersecting);
+      });
+    }, { threshold: 0.08 });
+    ctaObserver.observe(contactSection);
+  }
+
   // Kontaktformular: eigene deutsche Fehlermeldungen, Absenden per Mailprogramm
   var form = document.getElementById("contact-form");
   if (form) {
