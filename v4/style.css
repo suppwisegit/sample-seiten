@@ -145,8 +145,8 @@ section p{max-width:65ch}
 .contact-detail dd{margin:0;overflow-wrap:anywhere}
 .contact-detail a{color:var(--ink);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 .contact-detail a:hover{color:var(--mauve-dark);text-decoration:underline;text-underline-offset:4px}
-.contact-figure{margin:0 0 22px}
-.contact-figure img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius);box-shadow:0 14px 32px rgba(69,68,64,.12)}
+.contact-figure{display:none}
+.contact-figure img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 30%;border-radius:var(--radius);box-shadow:0 14px 32px rgba(69,68,64,.12)}
 .crisis-note{font-size:.92rem;background:var(--white);border:1px solid var(--greige);border-radius:var(--radius);padding:18px 20px}
 .contact-form{background:var(--white);border:1px solid var(--greige);border-radius:18px;padding:28px 22px;box-shadow:0 18px 42px rgba(69,68,64,.10);min-width:0}
 .form-title{margin-bottom:14px}
@@ -232,6 +232,7 @@ textarea{resize:vertical;min-height:132px}
   .offer-num{padding-top:2px}
   .offer-link{grid-column:2}
   .intro-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:44px}
+  .contact-figure{display:block;margin:0 0 22px}
 }
 
 /* Desktop ab 960px */
