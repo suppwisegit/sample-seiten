@@ -1,11 +1,11 @@
-// v5 Bild und Weite, Kurzfassung: Menue, Einblendung, Sticky-Button und Kontaktformular
+// v5 Bild und Weite, visuelle Fassung: Menue, Einblendung, Sticky-Button und Kontaktformular
 (function () {
   "use strict";
 
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  // Mobiles Menue unter 960 px
+  // Mobiles Menue unter 760 px (ab 760 px stehen Navigation und Kontakt-Knopf in der Kopfzeile)
   var btn = document.querySelector(".menu-btn");
   var nav = document.getElementById("main-nav");
   var lastFocus = null;
@@ -67,7 +67,7 @@
         }
       }
     });
-    var desktopMq = window.matchMedia("(min-width: 960px)");
+    var desktopMq = window.matchMedia("(min-width: 760px)");
     function onDesktopChange() {
       if (desktopMq.matches) {
         nav.classList.remove("open");

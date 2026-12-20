@@ -1,14 +1,16 @@
-/* v5 Bild und Weite, Kurzfassung
+/* v5 Bild und Weite, visuelle Fassung
    Palette verbindlich:
    #F7F5F1 Off-White, #E9DFD1 Sandbeige, #D5CEC3 Greige, #A9A197 Taupe,
    #454440 Warmes Anthrazit, #A58B90 Dusty Mauve, #FFFFFF Weiss
    Abgeleitet, nur diese zusaetzlich:
-   #7A5F66 Mauve dunkel auf Off-White und Weiss (kleine Texte, Links, Kursiv, Fokus, Fehler)
-   #6E5560 Mauve dunkel auf Sand (nur Mauve-Text auf Sandbeige)
-   Sand nur als grosse Flaeche (Kontakt), Taupe und Mauve in Reinform nur fuer grosse
-   Ziffern oder Deko.
-   Rhythmus: Hero, Leistungen mit Fuer wen, Ganzseitenbild, Ablauf, Ueber mich, Kontakt.
-   Abstand zwischen den Bloecken: mobil 96 px, ab 960 px 160 px.
+   #7A5F66 Mauve dunkel auf Off-White und Weiss (Links, Kursivwort, Icons, Fokus, Fehler)
+   #6E5560 Mauve dunkel auf Sandbeige (Mauve-Text auf Sand)
+   Taupe und Mauve in Reinform nur fuer grosse Ziffern (aria-hidden) und Linien.
+   Flaechenplan: Hero Off-White, Leistungen Sandbeige, Fuer wen Greige, Trenner,
+   Ablauf Sandbeige, Ueber mich Off-White, Trenner, Kontakt Sandbeige,
+   Fusszeile Anthrazit.
+   Umknickpunkt Menue, Navigation und Raster: 760 px. Kontakt zweispaltig ab 960 px.
+   Abstand der Absaetze: 96 px, ab 960 px 80 px.
 */
 :root{
   --paper:#F7F5F1;
@@ -21,7 +23,8 @@
   --mauve-dark:#7A5F66;
   --mauve-sand:#6E5560;
   --max:1240px;
-  --gap:96px;
+  --pad:96px;
+  --line:var(--greige);
   --serif:"Fraunces",Georgia,"Times New Roman",serif;
   --sans:"Work Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
 }
@@ -41,22 +44,20 @@ a{color:var(--mauve-dark)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 p{margin:0 0 1em;max-width:60ch;text-wrap:pretty}
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;margin:0;color:var(--ink);text-wrap:balance}
-h1{font-size:clamp(2.35rem,9vw,4.2rem);letter-spacing:-.01em}
+h1{font-size:clamp(2.35rem,4.2vw + .9rem,4.2rem);letter-spacing:-.01em}
 h1 em{font-style:italic;color:var(--mauve-dark)}
 h2{font-size:clamp(1.9rem,6vw,3.25rem)}
-h3{font-size:1.35rem}
-.h2-small{font-size:1.5rem}
-main h2{margin-bottom:24px}
+h3{font-size:1.35rem;line-height:1.2}
 
-/* Knöpfe und Textlinks */
+/* Knöpfe und Textlinks: Hover nur als Farbwechsel */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;background:var(--ink);color:var(--white);text-decoration:none;font-weight:600;font-size:1rem;line-height:1.3;text-align:center;padding:14px 28px;border-radius:999px;border:1px solid var(--ink);cursor:pointer;transition:background .2s,border-color .2s}
 .btn:hover{background:var(--mauve-dark);border-color:var(--mauve-dark)}
 .text-link{display:inline-flex;align-items:center;min-height:48px;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--mauve-dark);padding-bottom:2px}
 .text-link:hover{color:var(--mauve-dark)}
 
-/* Kopfzeile */
+/* Kopfzeile: bis 759 px Marke, Menüknopf und Overlay, ab 760 px Navigation und Kontakt-Knopf */
 .site-header{position:sticky;top:0;z-index:120;background:var(--paper);border-bottom:1px solid var(--greige)}
-.header-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 0;min-height:72px}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;min-height:72px}
 .brand{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink);min-height:48px}
 .brand-text{font-family:var(--serif);font-size:1.25rem;line-height:1.15;color:var(--ink)}
 .brand-text small{display:block;font-family:var(--sans);font-size:.66rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mauve-dark);margin-top:4px}
@@ -67,62 +68,92 @@ main h2{margin-bottom:24px}
 .main-nav.open{visibility:visible;transform:none}
 .main-nav a{color:var(--ink);text-decoration:none;font-family:var(--serif);font-size:1.7rem;line-height:1.3;padding:10px 4px;min-height:52px;display:inline-flex;align-items:center}
 .main-nav a:hover{color:var(--mauve-dark);text-decoration:underline;text-underline-offset:6px}
+.main-nav .btn{color:var(--white);font-family:var(--sans);font-size:1rem;font-weight:600;justify-content:center;min-height:52px;margin-top:20px;text-decoration:none}
+.main-nav .btn:hover{color:var(--white);background:var(--mauve-dark);border-color:var(--mauve-dark);text-decoration:none}
 
-/* Hero */
-.hero{padding-top:32px}
-.hero-grid{display:grid;gap:28px}
-.hero-lead{font-size:clamp(1.08rem,4vw,1.25rem);line-height:1.6;margin:16px 0 20px}
+/* Hero: Text, Fakten-Zeile mit Strich-Icons, Portrait auf Sandbeige (mobil 4:5) */
+.hero{padding-top:32px;padding-bottom:var(--pad)}
+.hero-lead{font-size:clamp(1.08rem,4vw,1.35rem);line-height:1.6;margin:16px 0 22px;max-width:40ch}
 .hero-actions{display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap}
-.hero-meta{font-size:.95rem;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--greige)}
-.hero-figure{margin:0}
-.hero-figure img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 18%}
+.facts{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line);display:grid}
+.facts li{display:flex;align-items:center;gap:12px;min-height:48px;font-size:17px;color:var(--ink);border-bottom:1px solid var(--line)}
+.facts li:last-child{border-bottom:0}
+.facts svg{flex:none;color:var(--mauve-dark)}
+.hero-figure{margin:32px -22px 0;background:var(--sand);padding:14px}
+.hero-figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 20%}
 
-/* Absaetze */
-.section{padding-top:var(--gap)}
-.section-last{padding-bottom:64px}
-.section-sand{background:var(--sand)}
+/* Absätze mit Flächenwechsel; Feinlinien je Fläche über --line */
+.section{padding-block:var(--pad)}
+.section-sand{background:var(--sand);--line:var(--taupe)}
+.section-greige{background:var(--greige);--line:var(--taupe)}
+.section-head{margin-bottom:32px}
+.section-intro{font-size:clamp(1.08rem,3.4vw,1.35rem);line-height:1.5;margin:14px 0 0;max-width:60ch;text-wrap:pretty}
+/* Bild-Trenner in voller Breite: mobil 60 vh, Desktop 70 vh */
+.bleed-figure{margin:0}
+.bleed-figure img{width:100%;height:max(60vh,280px);object-fit:cover}
+.bleed-wald img{object-position:50% 60%}
+.bleed-fenster img{object-position:50% 40%}
 
-/* Ganzseitenbild */
-.bleed-figure{margin:var(--gap) 0 0}
-.bleed-figure img{width:100%;height:clamp(280px,60vh,520px);object-fit:cover;object-position:50% 50%}
+/* Leistungen: Liste mit großer Serif-Nummer links, Titel, ein Satz, Feinlinien */
+.service-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.service-list li{display:grid;grid-template-columns:3.4rem minmax(0,1fr);column-gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.service-list .num{grid-column:1;grid-row:1 / span 2;font-family:var(--serif);font-size:2.25rem;line-height:1;color:var(--mauve)}
+/* Lange Titel wie „Kommunikationstraining" bei schmalen Screens: Silbentrennung (lang="de"), sonst Not-Trennung */
+.service-list h3{grid-column:2;grid-row:1;margin-bottom:6px;hyphens:auto;overflow-wrap:break-word}
+.service-list li > span:not(.num){grid-column:2;grid-row:2;max-width:60ch;overflow-wrap:break-word}
+/* Schmale Screens: Die Titel „Kommunikationstraining für Paare." und „Systemische Beratung & Therapie." müssen in ihrer Spalte bleiben.
+   Bis 389 px schmalere Nummernspalte, damit das längste Titelwort (252 px bei 21,6 px) mit Luft passt. */
+@media(max-width:389px){
+  .service-list li{grid-template-columns:2.75rem minmax(0,1fr);column-gap:12px}
+}
+/* Bis 374 px reicht auch das nicht: kleinere Titel (18,4 px), damit das längste Wort ungetrennt in die Spalte passt */
+@media(max-width:374px){
+  .service-list li{grid-template-columns:2.25rem minmax(0,1fr);column-gap:10px}
+  .service-list .num{font-size:1.9rem}
+  .service-list h3{font-size:1.15rem}
+}
+.contact-line{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:28px 0 0;font-size:1.08rem;max-width:none}
+.contact-line a{color:var(--mauve-sand);font-weight:600;display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
+.contact-line a:hover{color:var(--ink)}
+.price-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 28px;margin:32px 0 0;padding-top:20px;border-top:1px solid var(--line)}
+.price-line{margin:0;font-size:1.08rem;font-weight:600}
+.therapy-note{margin:0;font-size:.95rem;color:var(--mauve-sand)}
 
-/* Leistungen und Fuer wen: Zeilen mit Feinlinien */
-.service-list,.audience-list,.step-list{list-style:none;margin:0;padding:0}
-.service-list,.audience-list{max-width:60ch;border-top:1px solid var(--greige)}
-.service-list li,.audience-list li{padding:18px 0;border-bottom:1px solid var(--greige)}
-.service-list h3,.audience-list strong,.step-list strong{font-family:var(--serif);font-weight:400;font-size:1.3rem;line-height:1.1;color:var(--ink);margin-right:.1em}
-.price-line{margin:20px 0 0;font-size:1.1rem}
-.therapy-note{margin:8px 0 0;font-size:.95rem;color:var(--mauve-dark)}
-.audience{margin-top:40px}
-.audience .h2-small{margin-bottom:12px}
-.audience-list li{padding:14px 0}
+/* Für wen: zwei Blöcke mit Bild oben im Verhältnis 4:3 */
+.audience-grid{display:grid;gap:40px;margin-top:28px}
+.audience figure{margin:0}
+.audience img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.audience h3{margin:18px 0 6px}
+.audience p{margin:0;max-width:44ch}
 
-/* Ablauf: nummerierte Liste mit Feinlinien, schlichte Ziffern */
-.step-list{max-width:calc(60ch + 3.25rem);border-top:1px solid var(--greige)}
-.step{display:grid;grid-template-columns:2.25rem minmax(0,1fr);gap:16px;align-items:start;padding:18px 0;border-bottom:1px solid var(--greige)}
-.step-list{counter-reset:step}
-.step::before{counter-increment:step;content:counter(step);font-family:var(--serif);font-size:2rem;line-height:.8;color:var(--mauve-dark)}
+/* Ablauf: große Serif-Ziffern (CSS-Zähler), Titel, ein Satz; ab 760 px drei Spalten mit Feinlinie */
+.step-list{list-style:none;margin:0;padding:0;counter-reset:step;border-top:1px solid var(--line)}
+.step{padding:24px 0 28px;border-bottom:1px solid var(--line)}
+.step::before{counter-increment:step;content:counter(step);display:block;font-family:var(--serif);font-size:3rem;line-height:1;color:var(--ink);margin-bottom:12px}
+.step h3{margin-bottom:6px}
+.step p{margin:0;max-width:44ch}
 
-/* Ueber mich */
-.about-copy p{margin-bottom:12px}
-.about-copy h3{margin-top:24px;margin-bottom:4px}
-.qualifications{border-top:1px solid var(--greige);max-width:60ch}
-.qualifications div{padding:12px 0;border-bottom:1px solid var(--greige)}
-.about-figure{margin:32px 0 0}
-.about-figure img{width:100%;aspect-ratio:16/9;object-fit:cover}
+/* Über mich: Text und Qualifikationen als Liste mit Feinlinien, Bild */
+.about-grid{display:grid;gap:32px}
+.about-copy h2{margin-bottom:20px}
+.about-copy p{margin-bottom:12px;max-width:52ch}
+.about-copy h3{font-family:var(--sans);font-size:17px;font-weight:600;letter-spacing:.02em;line-height:1.3;margin:28px 0 8px;text-wrap:wrap}
+.qualifications{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);max-width:60ch}
+.qualifications li{padding:14px 0;border-bottom:1px solid var(--line)}
+.about-figure{margin:0}
+.about-figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
 
-/* Kontakt auf Sandflaeche */
-.contact-copy a,.crisis-note a{color:var(--mauve-sand)}
-.contact-copy a:hover,.crisis-note a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
-.contact-copy p{margin-bottom:8px}
-.contact-details{margin:0;max-width:60ch;border-top:1px solid var(--taupe)}
-.contact-details div{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px;padding:4px 0;border-bottom:1px solid var(--taupe)}
-.contact-details dt{font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mauve-sand);flex:none}
+/* Kontakt auf Sandfläche: Definitionsliste mit Feinlinien, Formular als Karte */
+.contact-grid{display:grid;gap:40px}
+.contact-copy .section-intro{margin:0 0 20px;max-width:48ch}
+.contact-details{margin:0;border-top:1px solid var(--line)}
+.contact-details div{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:16px;padding:12px 0;border-bottom:1px solid var(--line);min-height:52px}
+.contact-details dt{font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mauve-sand);flex:none}
 .contact-details dd{margin:0;min-width:0}
 .contact-details a{color:var(--ink);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 .contact-details a:hover{color:var(--mauve-sand);text-decoration:underline}
-.form-column{margin-top:32px}
-.contact-form{background:var(--white);border:1px solid var(--greige);padding:20px;box-shadow:0 20px 44px rgba(69,68,64,.10);max-width:58ch}
+.contact-form{background:var(--white);border:1px solid var(--greige);padding:24px 20px;box-shadow:0 20px 44px rgba(69,68,64,.10);max-width:60ch}
+.contact-form a{color:var(--mauve-dark);font-weight:600}
 .form-hint{display:block;font-size:.92rem;margin-bottom:16px}
 .req{color:var(--mauve-dark);font-weight:600}
 .field{margin-bottom:14px}
@@ -132,9 +163,9 @@ input:focus,textarea:focus{outline:3px solid var(--mauve-dark);outline-offset:1p
 textarea{resize:vertical;min-height:124px}
 .field label.checkbox-line{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:.95rem;line-height:1.5;margin-bottom:0;cursor:pointer}
 .checkbox-line input{flex:none;width:24px;height:24px;margin:2px 0 0;accent-color:var(--ink)}
-.checkbox-line a{color:var(--mauve-dark);font-weight:600}
 /* Inline-Links: 44 px hohe Tippfläche ohne Einfluss auf den Zeilenabstand */
-.checkbox-line a,.crisis-note a,.subpage-card a:not(.back-link){display:inline-block;padding:13px 0;margin:-13px 0}
+.checkbox-line a,.crisis-note a{display:inline-block;padding:13px 0;margin:-13px 0}
+.checkbox-line a:hover,.crisis-note a:hover{color:var(--ink)}
 .btn-form{width:100%;margin-top:2px;min-height:48px;padding:12px 20px;font-size:.95rem}
 .form-status{display:block;min-height:1.5em;margin:8px 0 0;font-weight:600}
 .form-status.success,.form-status.error{color:var(--mauve-dark)}
@@ -143,6 +174,7 @@ input.invalid,textarea.invalid{border:2px solid var(--mauve-dark)}
 .checkbox-line input.invalid{outline:3px solid var(--mauve-dark);outline-offset:2px}
 .form-note{margin:12px 0 0;font-size:.95rem}
 .crisis-note{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--taupe);font-size:.95rem}
+.crisis-note a{color:var(--mauve-sand)}
 
 /* Sticky-Button, nur unter 761 px sichtbar */
 .sticky-cta{display:none}
@@ -153,11 +185,16 @@ input.invalid,textarea.invalid{border:2px solid var(--mauve-dark)}
   .sticky-btn{width:100%;min-height:48px;padding:10px 20px}
 }
 
-/* Fusszeile in drei Zeilen */
-.site-footer{background:var(--ink);color:var(--sand);padding:20px 0}
-.footer-line{margin:0;font-size:.875rem;line-height:1.5;color:var(--sand);max-width:none}
-.site-footer a{color:var(--sand);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
-.site-footer a:hover{color:var(--white);text-decoration:underline;text-underline-offset:4px}
+/* Fußzeile: mobil gestapelt, ab 760 px drei Spalten, darunter die Schlusszeile */
+.site-footer{background:var(--ink);color:var(--sand);padding:40px 0 24px}
+.footer-grid{display:grid;gap:24px;padding-bottom:28px;border-bottom:1px solid var(--taupe)}
+.footer-title{font-family:var(--sans);font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;line-height:1.4;color:var(--paper);margin:0 0 6px}
+.footer-col ul{list-style:none;margin:0;padding:0}
+.footer-col a{color:var(--sand);font-size:17px;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.footer-col a:hover{color:var(--white);text-decoration:underline;text-underline-offset:4px}
+.footer-text{display:inline-flex;align-items:center;min-height:44px;font-size:17px;color:var(--sand)}
+.footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-top:20px;font-size:.95rem;color:var(--sand)}
+.footer-bottom p{margin:0;max-width:none}
 .site-footer :focus-visible{outline-color:var(--sand)}
 
 /* Unterseiten */
@@ -184,51 +221,71 @@ input.invalid,textarea.invalid{border:2px solid var(--mauve-dark)}
 /* Tablet ab 640 px */
 @media(min-width:640px){
   .wrap{width:min(var(--max),calc(100% - 64px))}
-  .hero{padding-top:56px}
-  .hero-grid{gap:48px}
-  .hero-figure img{aspect-ratio:3/2;object-position:center 18%}
-  .service-list li,.audience-list li{padding:24px 0}
-  .step{padding:24px 0}
-  .about-figure{margin-top:48px}
-  .about-figure img{aspect-ratio:3/2}
+  .hero{padding-top:48px}
+  .hero-figure{margin-inline:-32px;padding:20px}
+  .service-list li{padding:24px 0}
   .contact-form{padding:36px 32px}
-  .bleed-figure img{height:auto;aspect-ratio:16/7;object-position:50% 30%}
-  .site-footer{padding:36px 0}
+  .site-footer{padding:48px 0 28px}
   .subpage{padding:64px 0 112px}
+}
+
+/* Ab 760 px: Navigation und Kontakt-Knopf sichtbar, Raster zweispaltig, Ablauf dreispaltig, Fußzeile dreispaltig */
+@media(min-width:760px){
+  .menu-btn{display:none}
+  .main-nav{position:static;visibility:visible;transform:none;flex-direction:row;align-items:center;justify-content:flex-end;gap:28px;padding:0;background:transparent;transition:none}
+  .main-nav a{font-family:var(--sans);font-size:.95rem;font-weight:600;padding:8px 2px;min-height:48px}
+  .main-nav .btn{min-height:44px;padding:10px 22px;font-size:.95rem;margin:0 0 0 8px}
+
+  .hero{padding-top:56px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+  .hero-figure{margin-inline:0;justify-self:end;width:100%;max-width:470px;padding:14px}
+  .facts{display:flex;flex-wrap:wrap;gap:0 32px}
+  .facts li{min-height:44px;border-bottom:0}
+
+  .section-head{margin-bottom:36px}
+
+  /* Leistungen: Überschrift und Einleitung links, Liste rechts, Kontaktzeile unten links, Preiszeile über die volle Breite */
+  .leistungen-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:48px;align-items:start}
+  .leistungen-grid .section-head{grid-column:1;grid-row:1;align-self:start;margin-bottom:0}
+  .leistungen-grid .service-list{grid-column:2;grid-row:1}
+  .leistungen-grid .contact-line{grid-column:1;grid-row:1;align-self:end;margin:0}
+  .leistungen-grid .price-row{grid-column:1 / -1;grid-row:2;margin-top:40px}
+  .service-list li{grid-template-columns:2.75rem minmax(0,1fr);column-gap:14px}
+
+  .audience-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:32px}
+  .audience h3{font-size:1.5rem;margin-top:24px}
+
+  .step-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+  .step{padding:8px 32px 32px;border-bottom:0}
+  .step:first-child{padding-left:0}
+  .step + .step{border-left:1px solid var(--line)}
+  .step::before{font-size:clamp(3rem,5vw,4rem)}
+
+  .about-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:64px;align-items:center}
+  .about-figure{grid-column:1;grid-row:1}
+  .about-copy{grid-column:2;grid-row:1}
+
+  .contact-details div{padding:16px 0}
+
+  /* drei Spalten, die mittlere (Kontakt mit der E-Mail-Adresse) etwas breiter */
+  .footer-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:32px}
 }
 
 /* Desktop ab 960 px */
 @media(min-width:960px){
-  :root{--gap:160px}
-  .section-last{padding-bottom:112px}
-  .hero{padding-top:80px}
-  .hero-grid{grid-template-columns:1.05fr .95fr;gap:72px;align-items:center}
-  .hero-figure img{aspect-ratio:4/5;max-height:540px;object-position:center 20%}
-  .hero-lead{margin:24px 0 28px}
-  .hero-meta{margin-top:32px}
-  .bleed-figure img{aspect-ratio:32/9;object-position:50% 22%}
-  .menu-btn{display:none}
-  .main-nav{position:static;visibility:visible;transform:none;flex-direction:row;align-items:center;justify-content:flex-end;gap:26px;padding:0;background:transparent;transition:none}
-  .main-nav a{font-family:var(--sans);font-size:.95rem;font-weight:600;padding:8px 2px;min-height:48px}
-
-  /* Zwei Spalten: Ueberschrift links, Inhalt rechts (hoechstens 60 Zeichen) */
-  .leistungen-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,60ch);grid-template-rows:auto auto auto 1fr;grid-template-areas:"head list" "price list" "note list" "aud list";column-gap:72px}
-  .leistungen-grid > h2{grid-area:head;margin-bottom:0}
-  .service-list{grid-area:list}
-  .price-line{grid-area:price;margin-top:40px;padding-top:24px;border-top:1px solid var(--greige)}
-  .therapy-note{grid-area:note}
-  .audience{grid-area:aud;margin-top:48px}
-  .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,60ch);column-gap:72px;align-items:start}
-  .split > h2{grid-column:1;grid-row:1;margin-bottom:0}
-  .split > .step-list{grid-column:2;grid-row:1;max-width:none}
-  .about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:72px;align-items:start}
-  .about-copy h2{margin-bottom:24px}
-  .about-figure{margin-top:0}
-  .contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:72px;align-items:start}
-  .contact-copy h2{margin-bottom:24px}
-  .form-column{margin-top:0}
-  .service-list li{padding:22px 0}
-  .step{padding:22px 0}
-  .site-footer{padding:40px 0}
+  :root{--pad:80px}
+  .hero{padding-top:56px}
+  .hero .wrap{gap:72px}
+  .hero-figure{max-width:440px;padding:16px}
+  .section-head{margin-bottom:36px}
+  .facts{gap:0 24px}
+  .leistungen-grid{column-gap:72px}
+  .leistungen-grid .price-row{margin-top:48px}
+  .service-list li{grid-template-columns:5.5rem minmax(0,1fr);column-gap:24px;padding:24px 0}
+  .service-list .num{font-size:3.5rem}
+  .service-list h3{font-size:1.5rem}
+  .contact-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:72px;align-items:start}
+  .bleed-figure img{height:70vh}
+  .site-footer{padding:48px 0 28px}
   .subpage{padding:80px 0 128px}
 }

@@ -24,10 +24,9 @@
     </button>
     <nav class="main-nav" id="main-nav" aria-label="Hauptnavigation">
       <a href="index.html#leistungen">Leistungen</a>
-      <a href="index.html#fuer-wen">Für wen</a>
       <a href="index.html#ablauf">Ablauf</a>
       <a href="index.html#ueber-mich">Über mich</a>
-      <a href="index.html#kontakt">Kontakt</a>
+      <a class="btn btn-nav" href="index.html#kontakt">Kontakt</a>
     </nav>
   </div>
 </header>
@@ -46,11 +45,14 @@
       <h2>Verantwortlich für den Inhalt</h2>
       <p>Kerstin Schulz, Anschrift wie oben.</p>
       <h2>Bildnachweise</h2>
-      <p>Die drei Fotos auf der Startseite stammen aus einem vorhandenen Bildpool. Quelle und Lizenz werden vor der Veröffentlichung hier angegeben.</p>
+      <p>Die sechs Fotos auf der Startseite stammen aus einem vorhandenen Bildpool. Quelle und Lizenz werden vor der Veröffentlichung hier angegeben.</p>
       <ul>
-        <li>Porträt auf der Startseite (Datei portrait.jpg)</li>
-        <li>Fensterbild in voller Breite (Datei hero-fenster.jpg)</li>
+        <li>Porträt im Seitenanfang (Datei portrait.jpg)</li>
+        <li>Wohnraum bei „Für wen" (Datei praxis.jpg)</li>
+        <li>Beratungsgespräch bei „Für wen" (Datei gespraech.jpg)</li>
+        <li>Waldlicht als Bild-Trenner (Datei waldlicht.jpg)</li>
         <li>Beratungsraum bei „Über mich" (Datei raum.jpg)</li>
+        <li>Fensterbild als Bild-Trenner (Datei hero-fenster.jpg)</li>
       </ul>
       <h2>Haftung für Inhalte und Links</h2>
       <p>Die Inhalte dieser Website wurden mit Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität externer Inhalte, auf die verlinkt wird, ist der jeweilige Anbieter verantwortlich. Sollten Inhalte gegen geltendes Recht verstoßen, bitten wir um einen Hinweis; rechtswidrige Inhalte werden nach Bekanntwerden entfernt.</p>
@@ -58,12 +60,35 @@
   </div>
 </main>
 <footer class="site-footer">
-  <div class="wrap">
-    <nav class="footer-line" aria-label="Footer-Navigation">
-      <a href="index.html#leistungen">Leistungen</a> · <a href="index.html#fuer-wen">Für wen</a> · <a href="index.html#ablauf">Ablauf</a> · <a href="index.html#ueber-mich">Über mich</a> · <a href="index.html#kontakt">Kontakt</a>
-    </nav>
-    <p class="footer-line"><a href="mailto:kontakt@kerstinschulz.de">kontakt@kerstinschulz.de</a> · <a href="tel:+4930555012345">030 555 01 23 45</a> · Neuenhagen bei Berlin</p>
-    <p class="footer-line"><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · © <span id="year">2026</span> Kerstin Schulz</p>
+  <div class="wrap footer-grid">
+    <div class="footer-col">
+      <h2 class="footer-title">Navigation</h2>
+      <ul role="list">
+        <li><a href="index.html#leistungen">Leistungen</a></li>
+        <li><a href="index.html#ablauf">Ablauf</a></li>
+        <li><a href="index.html#ueber-mich">Über mich</a></li>
+        <li><a href="index.html#kontakt">Kontakt</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2 class="footer-title">Kontakt</h2>
+      <ul role="list">
+        <li><a href="mailto:kontakt@kerstinschulz.de">kontakt@kerstinschulz.de</a></li>
+        <li><a href="tel:+4930555012345">030 555 01 23 45</a></li>
+        <li><span class="footer-text">Neuenhagen bei Berlin</span></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2 class="footer-title">Rechtliches</h2>
+      <ul role="list">
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© <span id="year">2026</span> Kerstin Schulz</p>
+    <p>Beratung ersetzt keine Psychotherapie.</p>
   </div>
 </footer>
 <script src="script.js" defer></script>

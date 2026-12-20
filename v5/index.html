@@ -34,27 +34,39 @@
     </button>
     <nav class="main-nav" id="main-nav" aria-label="Hauptnavigation">
       <a href="#leistungen">Leistungen</a>
-      <a href="#fuer-wen">Für wen</a>
       <a href="#ablauf">Ablauf</a>
       <a href="#ueber-mich">Über mich</a>
-      <a href="#kontakt">Kontakt</a>
+      <a class="btn btn-nav" href="#kontakt">Kontakt</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
 
-  <!-- HERO -->
+  <!-- HERO: Text, Fakten-Zeile mit Strich-Icons, Portrait auf Sandbeige -->
   <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap hero-grid">
+    <div class="wrap">
       <div class="hero-copy reveal">
-        <h1 id="hero-title">Mediation und Beratung in <em>Neuenhagen</em> bei Berlin.</h1>
+        <h1 id="hero-title">Ein ruhiges Gespräch kann <em>Klarheit</em> schaffen.</h1>
         <p class="hero-lead">Ich begleite Sie durch Konflikte und Übergänge.</p>
         <div class="hero-actions">
           <a class="btn" href="#kontakt">Kontakt</a>
           <a class="text-link" href="#leistungen">Leistungen</a>
         </div>
-        <p class="hero-meta">online · Termine nach Vereinbarung</p>
+        <ul class="facts" role="list">
+          <li>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-7-5.4-7-11a7 7 0 0 1 14 0c0 5.6-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span>Neuenhagen bei Berlin</span>
+          </li>
+          <li>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 3.6 5.6 3.6 9s-1 6.4-3.6 9c-2.6-2.6-3.6-5.6-3.6-9s1-6.4 3.6-9z"/></svg>
+            <span>online</span>
+          </li>
+          <li>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+            <span>Termine nach Vereinbarung</span>
+          </li>
+        </ul>
       </div>
       <figure class="hero-figure reveal">
         <img src="assets/portrait.jpg" alt="Porträt einer Beraterin" width="960" height="1400" fetchpriority="high">
@@ -62,78 +74,93 @@
     </div>
   </section>
 
-  <!-- LEISTUNGEN mit Preiszeile, Hinweis und Fuer wen -->
-  <section class="section" id="leistungen" aria-labelledby="leistungen-title">
+  <!-- LEISTUNGEN: Liste mit Serif-Nummer, Kontaktzeile, Preiszeile -->
+  <section class="section section-sand" id="leistungen" aria-labelledby="leistungen-title">
     <div class="wrap leistungen-grid">
-      <h2 id="leistungen-title">Leistungen</h2>
+      <div class="section-head reveal">
+        <h2 id="leistungen-title">Leistungen</h2>
+        <!-- INHALT:leistungen -->
+        <p class="section-intro">Fünf Angebote im Überblick.</p>
+      </div>
 
-      <!-- INHALT:leistungen -->
       <ul class="service-list reveal" role="list">
         <!-- INHALT:leistung-1 -->
-        <li><h3>Mediation.</h3> <span>Wenn ein Konflikt festgefahren ist und ein Gespräch allein nicht mehr hilft.</span></li>
+        <li><span class="num" aria-hidden="true">01</span><h3>Mediation.</h3><span>Wenn ein Konflikt festgefahren ist und ein Gespräch allein nicht mehr hilft.</span></li>
         <!-- /INHALT -->
 
         <!-- INHALT:leistung-2 -->
-        <li><h3>Systemische Beratung &amp; Therapie.</h3> <span>Wenn sich Muster wiederholen und Sie den Zusammenhang mit Ihrem Umfeld sehen möchten.</span></li>
+        <li><span class="num" aria-hidden="true">02</span><h3>Systemische Beratung &amp; Therapie.</h3><span>Wenn sich Muster wiederholen und Sie den Zusammenhang mit Ihrem Umfeld sehen möchten.</span></li>
         <!-- /INHALT -->
 
         <!-- INHALT:leistung-3 -->
-        <li><h3>Psychologische Beratung.</h3> <span>Für eine belastende Situation, eine Lebensfrage oder eine anstehende Entscheidung.</span></li>
+        <li><span class="num" aria-hidden="true">03</span><h3>Psychologische Beratung.</h3><span>Für eine belastende Situation, eine Lebensfrage oder eine anstehende Entscheidung.</span></li>
         <!-- /INHALT -->
 
         <!-- INHALT:leistung-4 -->
-        <li><h3>Systemisches Coaching.</h3> <span>Für Fragen zu Rolle, Führung und beruflicher Ausrichtung.</span></li>
+        <li><span class="num" aria-hidden="true">04</span><h3>Systemisches Coaching.</h3><span>Für Fragen zu Rolle, Führung und beruflicher Ausrichtung.</span></li>
         <!-- /INHALT -->
 
         <!-- INHALT:leistung-5 -->
-        <li><h3>Kommunikationstraining für Paare.</h3> <span>Damit Sie Anliegen klar ansprechen und einander besser verstehen.</span></li>
+        <li><span class="num" aria-hidden="true">05</span><h3>Kommunikationstraining für Paare.</h3><span>Damit Sie Anliegen klar ansprechen und einander besser verstehen.</span></li>
         <!-- /INHALT -->
       </ul>
+
+      <p class="contact-line reveal"><strong>Noch unsicher?</strong> <a href="#kontakt">Schreiben Sie mir.</a></p>
       <!-- /INHALT -->
 
       <!-- INHALT:preise -->
-      <p class="price-line">[Preis pro Sitzung] pro Sitzung, [Dauer] Minuten.</p>
+      <div class="price-row reveal">
+        <p class="price-line">[Preis pro Sitzung] pro Sitzung, [Dauer] Minuten.</p>
+        <p class="therapy-note">Beratung ersetzt keine Psychotherapie.</p>
+      </div>
       <!-- /INHALT -->
-      <p class="therapy-note">Beratung ersetzt keine Psychotherapie.</p>
-
-      <section class="audience" id="fuer-wen" aria-labelledby="fuer-wen-title">
-        <h2 class="h2-small" id="fuer-wen-title">Für wen</h2>
-        <!-- INHALT:fuer-wen -->
-        <ul class="audience-list reveal" role="list">
-          <li><strong>Einzelpersonen und Familien.</strong> <span>Für Paare, Eltern und Angehörige, die ein Thema klären möchten.</span></li>
-          <li><strong>Organisationen und Teams.</strong> <span>Für Führungskräfte und Mitarbeitende in Konflikten und Veränderungen.</span></li>
-        </ul>
-        <!-- /INHALT -->
-      </section>
     </div>
   </section>
 
-  <!-- GANZSEITENBILD als ruhiger Abschnittswechsel -->
-  <figure class="bleed-figure reveal">
-    <img src="assets/hero-fenster.jpg" alt="Fenster mit hellem Vorhang und Blick ins Grüne" width="1120" height="1400" loading="lazy">
+  <!-- FUER WEN: zwei Bloecke mit Bild oben -->
+  <section class="section section-greige" id="fuer-wen" aria-labelledby="fuer-wen-title">
+    <div class="wrap">
+      <h2 id="fuer-wen-title" class="reveal">Für wen</h2>
+      <!-- INHALT:fuer-wen -->
+      <div class="audience-grid reveal">
+        <article class="audience">
+          <figure><img src="assets/praxis.jpg" alt="Heller Wohnraum mit Sofa, Pflanzen und großen Fenstern" width="1400" height="934" loading="lazy"></figure>
+          <h3>Einzelpersonen und Familien.</h3>
+          <p>Für Paare, Eltern und Angehörige, die ein Thema klären möchten.</p>
+        </article>
+        <article class="audience">
+          <figure><img src="assets/gespraech.jpg" alt="Beratungsgespräch am Tisch" width="1200" height="800" loading="lazy"></figure>
+          <h3>Organisationen und Teams.</h3>
+          <p>Für Führungskräfte und Mitarbeitende in Konflikten und Veränderungen.</p>
+        </article>
+      </div>
+      <!-- /INHALT -->
+    </div>
+  </section>
+
+  <!-- BILD-TRENNER 1 -->
+  <figure class="bleed-figure bleed-wald">
+    <img src="assets/waldlicht.jpg" alt="Licht und Schatten im Wald" width="1400" height="932" loading="lazy">
   </figure>
 
-  <!-- ABLAUF -->
-  <section class="section" id="ablauf" aria-labelledby="ablauf-title">
-    <div class="wrap split">
-      <h2 id="ablauf-title">Ablauf</h2>
-      <!-- INHALT:ablauf -->
+  <!-- ABLAUF: drei Spalten mit Serif-Ziffern -->
+  <section class="section section-sand" id="ablauf" aria-labelledby="ablauf-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 id="ablauf-title">Ablauf</h2>
+        <!-- INHALT:ablauf -->
+        <p class="section-intro">Von der ersten Nachricht bis zur Vereinbarung.</p>
+      </div>
       <ol class="step-list reveal" role="list">
-        <li class="step">
-          <span><strong>Kontakt.</strong> Sie erreichen mich per E-Mail oder telefonisch.</span>
-        </li>
-        <li class="step">
-          <span><strong>Kennenlernen.</strong> [Dauer] Minuten für Ihr Anliegen, [Preis], unverbindlich.</span>
-        </li>
-        <li class="step">
-          <span><strong>Vereinbarung.</strong> Wir halten Ziel, Form und Umfang unserer Arbeit fest.</span>
-        </li>
+        <li class="step"><h3>Kontakt.</h3><p>Sie erreichen mich per E-Mail oder telefonisch.</p></li>
+        <li class="step"><h3>Kennenlernen.</h3><p>[Dauer] Minuten für Ihr Anliegen, [Preis], unverbindlich.</p></li>
+        <li class="step"><h3>Vereinbarung.</h3><p>Wir halten Ziel, Form und Umfang unserer Arbeit fest.</p></li>
       </ol>
       <!-- /INHALT -->
     </div>
   </section>
 
-  <!-- UEBER MICH -->
+  <!-- UEBER MICH: Bild links, Text rechts -->
   <section class="section" id="ueber-mich" aria-labelledby="ueber-mich-title">
     <div class="wrap about-grid">
       <div class="about-copy reveal">
@@ -142,11 +169,11 @@
         <p>Ich bin Kerstin Schulz und begleite Gespräche, ohne Partei zu ergreifen.</p>
         <p>Ich höre zu, halte die Struktur und lasse Ihnen das Tempo.</p>
         <h3>Qualifikationen</h3>
-        <div class="qualifications">
-          <div>[Beruf und Abschluss]</div>
-          <div>[Ausbildung, Jahr]</div>
-          <div>[Weiterbildung, Jahr]</div>
-        </div>
+        <ul class="qualifications" role="list">
+          <li>[Beruf und Abschluss]</li>
+          <li>[Ausbildung, Jahr]</li>
+          <li>[Weiterbildung, Jahr]</li>
+        </ul>
         <!-- /INHALT -->
       </div>
       <figure class="about-figure reveal">
@@ -155,57 +182,67 @@
     </div>
   </section>
 
-  <!-- KONTAKT -->
-  <section class="section section-sand section-last" id="kontakt" aria-labelledby="kontakt-title">
-    <div class="wrap contact-grid">
-      <div class="contact-copy reveal">
+  <!-- BILD-TRENNER 2 -->
+  <figure class="bleed-figure bleed-fenster">
+    <img src="assets/hero-fenster.jpg" alt="Fenster mit hellem Vorhang und Blick ins Grüne" width="1120" height="1400" loading="lazy">
+  </figure>
+
+  <!-- KONTAKT: Definitionsliste links, Formular-Karte rechts -->
+  <section class="section section-sand" id="kontakt" aria-labelledby="kontakt-title">
+    <div class="wrap">
+      <div class="section-head reveal">
         <h2 id="kontakt-title">Kontakt</h2>
-        <!-- INHALT:kontakt -->
-        <p>Schildern Sie mir in ein paar Zeilen Ihr Anliegen.</p>
-        <dl class="contact-details">
-          <div><dt>E-Mail</dt><dd><a href="mailto:kontakt@kerstinschulz.de">kontakt@kerstinschulz.de</a></dd></div>
-          <div><dt>Telefon</dt><dd><a href="tel:+4930555012345">030 555 01 23 45</a></dd></div>
-          <div><dt>Praxis</dt><dd>[Praxisadresse], Neuenhagen bei Berlin</dd></div>
-        </dl>
-        <!-- /INHALT -->
       </div>
+      <div class="contact-grid">
+        <div class="contact-copy reveal">
+          <!-- INHALT:kontakt -->
+          <p class="section-intro">Schildern Sie mir in ein paar Zeilen Ihr Anliegen.</p>
+          <dl class="contact-details">
+            <div><dt>E-Mail</dt><dd><a href="mailto:kontakt@kerstinschulz.de">kontakt@kerstinschulz.de</a></dd></div>
+            <div><dt>Telefon</dt><dd><a href="tel:+4930555012345">030 555 01 23 45</a></dd></div>
+            <div><dt>Praxis</dt><dd>[Praxisadresse], Neuenhagen bei Berlin</dd></div>
+            <div><dt>Zeiten</dt><dd>Termine nach Vereinbarung, vor Ort oder online</dd></div>
+          </dl>
+          <!-- /INHALT -->
+        </div>
 
-      <div class="form-column reveal">
-        <form class="contact-form" id="contact-form" novalidate aria-describedby="form-note">
-          <span class="form-hint">Pflichtfelder sind mit <span class="req" aria-hidden="true">*</span><span class="sr-only">Stern</span> markiert.</span>
+        <div class="form-column reveal">
+          <form class="contact-form" id="contact-form" novalidate aria-describedby="form-note">
+            <span class="form-hint">Pflichtfelder sind mit <span class="req" aria-hidden="true">*</span><span class="sr-only">Stern</span> markiert.</span>
 
-          <div class="field">
-            <label for="f-name">Name <span class="req" aria-hidden="true">*</span></label>
-            <input id="f-name" name="name" type="text" required autocomplete="name" aria-describedby="err-name">
-            <span class="field-error" id="err-name" hidden>Bitte geben Sie Ihren Namen ein.</span>
-          </div>
+            <div class="field">
+              <label for="f-name">Name <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-name" name="name" type="text" required autocomplete="name" aria-describedby="err-name">
+              <span class="field-error" id="err-name" hidden>Bitte geben Sie Ihren Namen ein.</span>
+            </div>
 
-          <div class="field">
-            <label for="f-email">E-Mail <span class="req" aria-hidden="true">*</span></label>
-            <input id="f-email" name="email" type="email" required autocomplete="email" aria-describedby="err-email">
-            <span class="field-error" id="err-email" hidden>Bitte geben Sie eine gültige E-Mail-Adresse ein.</span>
-          </div>
+            <div class="field">
+              <label for="f-email">E-Mail <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-email" name="email" type="email" required autocomplete="email" aria-describedby="err-email">
+              <span class="field-error" id="err-email" hidden>Bitte geben Sie eine gültige E-Mail-Adresse ein.</span>
+            </div>
 
-          <div class="field">
-            <label for="f-message">Nachricht <span class="req" aria-hidden="true">*</span></label>
-            <textarea id="f-message" name="message" rows="4" required aria-describedby="err-message"></textarea>
-            <span class="field-error" id="err-message" hidden>Bitte schreiben Sie ein paar Sätze zu Ihrem Anliegen.</span>
-          </div>
+            <div class="field">
+              <label for="f-message">Nachricht <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="f-message" name="message" rows="4" required aria-describedby="err-message"></textarea>
+              <span class="field-error" id="err-message" hidden>Bitte schreiben Sie ein paar Sätze zu Ihrem Anliegen.</span>
+            </div>
 
-          <div class="field field-check">
-            <label class="checkbox-line">
-              <input id="f-privacy" name="privacy" type="checkbox" required aria-describedby="err-privacy">
-              <span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Daten zur Kontaktaufnahme einverstanden.&nbsp;<span class="req" aria-hidden="true">*</span></span>
-            </label>
-            <span class="field-error" id="err-privacy" hidden>Bitte bestätigen Sie die Datenschutzerklärung.</span>
-          </div>
+            <div class="field field-check">
+              <label class="checkbox-line">
+                <input id="f-privacy" name="privacy" type="checkbox" required aria-describedby="err-privacy">
+                <span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Daten zur Kontaktaufnahme einverstanden.&nbsp;<span class="req" aria-hidden="true">*</span></span>
+              </label>
+              <span class="field-error" id="err-privacy" hidden>Bitte bestätigen Sie die Datenschutzerklärung.</span>
+            </div>
 
-          <button class="btn btn-form" type="submit">Nachricht im Mailprogramm öffnen</button>
-          <span class="form-status" id="form-status" role="status" aria-live="polite"></span>
-        </form>
+            <button class="btn btn-form" type="submit">Nachricht im Mailprogramm öffnen</button>
+            <span class="form-status" id="form-status" role="status" aria-live="polite"></span>
+          </form>
 
-        <p class="form-note" id="form-note">Das Formular öffnet Ihr Mailprogramm mit einer vorausgefüllten Nachricht.</p>
-        <p class="crisis-note">In einer Krise wenden Sie sich an Telefonseelsorge <a href="tel:08001110111">0800 111 0 111</a> oder den ärztlichen Bereitschaftsdienst <a href="tel:116117">116 117</a>.</p>
+          <p class="form-note" id="form-note">Das Formular öffnet Ihr Mailprogramm mit einer vorausgefüllten Nachricht.</p>
+          <p class="crisis-note">In einer Krise wenden Sie sich an Telefonseelsorge <a href="tel:08001110111">0800 111 0 111</a> oder den ärztlichen Bereitschaftsdienst <a href="tel:116117">116 117</a>.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -217,12 +254,35 @@
 </div>
 
 <footer class="site-footer">
-  <div class="wrap">
-    <nav class="footer-line" aria-label="Footer-Navigation">
-      <a href="#leistungen">Leistungen</a> · <a href="#fuer-wen">Für wen</a> · <a href="#ablauf">Ablauf</a> · <a href="#ueber-mich">Über mich</a> · <a href="#kontakt">Kontakt</a>
-    </nav>
-    <p class="footer-line"><a href="mailto:kontakt@kerstinschulz.de">kontakt@kerstinschulz.de</a> · <a href="tel:+4930555012345">030 555 01 23 45</a> · Neuenhagen bei Berlin</p>
-    <p class="footer-line"><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · © <span id="year">2026</span> Kerstin Schulz</p>
+  <div class="wrap footer-grid">
+    <div class="footer-col">
+      <h2 class="footer-title">Navigation</h2>
+      <ul role="list">
+        <li><a href="#leistungen">Leistungen</a></li>
+        <li><a href="#ablauf">Ablauf</a></li>
+        <li><a href="#ueber-mich">Über mich</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2 class="footer-title">Kontakt</h2>
+      <ul role="list">
+        <li><a href="mailto:kontakt@kerstinschulz.de">kontakt@kerstinschulz.de</a></li>
+        <li><a href="tel:+4930555012345">030 555 01 23 45</a></li>
+        <li><span class="footer-text">Neuenhagen bei Berlin</span></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2 class="footer-title">Rechtliches</h2>
+      <ul role="list">
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© <span id="year">2026</span> Kerstin Schulz</p>
+    <p>Beratung ersetzt keine Psychotherapie.</p>
   </div>
 </footer>
 
