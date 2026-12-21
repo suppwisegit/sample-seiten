@@ -299,3 +299,4 @@ input.invalid,textarea.invalid{border-color:var(--mauve-dark);outline:2px solid 
   .sticky-cta{display:none}
   body,body.mit-sticky{padding-bottom:0}
 }
+.nowrap{white-space:nowrap}
