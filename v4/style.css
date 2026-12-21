@@ -278,7 +278,7 @@ textarea{resize:vertical;min-height:120px}
 
 /* Mobiler Sticky-CTA unter 761px */
 @media (max-width:760px){
-  body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  body.mit-sticky{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
   .sticky-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--paper);border-top:1px solid var(--greige);padding:10px 20px calc(10px + env(safe-area-inset-bottom,0px));transition:transform .35s ease}
   .sticky-cta.hide{transform:translateY(115%)}
   .sticky-btn{width:100%}
