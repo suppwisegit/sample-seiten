@@ -179,7 +179,7 @@ input.invalid,textarea.invalid{border:2px solid var(--mauve-dark)}
 /* Sticky-Button, nur unter 761 px sichtbar */
 .sticky-cta{display:none}
 @media(max-width:760px){
-  body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+  body.mit-sticky{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
   .sticky-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:100;background:var(--paper);border-top:1px solid var(--greige);padding:8px 22px calc(8px + env(safe-area-inset-bottom,0px))}
   .sticky-cta.hide{transform:translateY(115%)}
   .sticky-btn{width:100%;min-height:48px;padding:10px 20px}
@@ -201,7 +201,7 @@ input.invalid,textarea.invalid{border:2px solid var(--mauve-dark)}
 .subpage{padding:48px 0 96px}
 .subpage-card{max-width:60ch}
 .subpage-card h1{margin:16px 0 28px;font-size:clamp(2rem,7vw,3rem)}
-.subpage-card h2{font-size:1.5rem;margin:40px 0 12px}
+.subpage-card h2{font-size:clamp(1.5rem,1rem + 1.4vw,2rem);margin:40px 0 12px}
 .subpage-card ul{padding-left:22px;margin:0}
 .subpage-card li{margin-bottom:6px}
 .back-link{display:inline-flex;align-items:center;min-height:48px;font-weight:600;text-decoration:none;color:var(--mauve-dark)}
@@ -296,3 +296,6 @@ input.invalid,textarea.invalid{border:2px solid var(--mauve-dark)}
   .sticky-cta{display:none}
   body,body.mit-sticky{padding-bottom:0}
 }
+.nowrap{white-space:nowrap}
+/* Inline-Links auf den Unterseiten: 44 px hohe Tippfläche */
+.subpage-card a:not(.back-link){display:inline-block;padding:13px 0;margin:-13px 0}
